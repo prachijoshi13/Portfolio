@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echoes of Darkness - The Jeffrey Dahmer Case File (Enhanced)</title>
+    <!-- Google Fonts Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Playfair+Display:ital,wght@0,400;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    /* General Reset & Base Styles */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+        scroll-behavior: smooth;
+        height: 100%;
+    }
+
+    body {
+        font-family: 'Courier Prime', monospace, 'Georgia', 'Times New Roman', serif;
+        background-color: #0a0a0a; /* Base dark color */
+        color: #f0f0f0;
+        line-height: 1.7;
+        overflow-x: hidden;
+        min-height: 100vh;
+        width: 100%;
+        /* Hide body overflow while preloader is active OR page transitions */
+        /* We control overflow dynamically with JS/CSS for transitions */
+        overflow-y: hidden; /* START hidden for preloader */
+    }
+
+    /* --- PRELOADER --- */
+    #preloader {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: #050505; /* Very dark */
+        z-index: 10000; /* Highest */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+        font-family: 'Courier Prime', monospace;
+        color: #666;
+        font-size: 1.1rem;
+        letter-spacing: 1.5px;
+        text-align: center;
+    }
+    #preloader .loader-text::after {
+        content: '....';
+        display: inline-block;
+        animation: loadingDots 1.5s infinite steps(4, end);
+        margin-left: 5px;
+    }
+    @keyframes loadingDots {
+         0% { content: '.'; }
+         33% { content: '..'; }
+         66% { content: '...'; }
+         88% { content: '....';}
+         100% { content: '....'; }
+    }
+    /* State applied by JS when loading is done */
+    body.loaded #preloader {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+    /* State applied by JS after preloader finishes */
+     body.loaded {
+        overflow-y: auto; /* Allow scrolling once loaded */
+     }
+
+    /* --- VIDEO BACKGROUND --- */
+    .video-container {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        overflow: hidden; z-index: -1; background-color: black;
+    }
+    .video-container iframe {
+        position: absolute; top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 177.78vh; /* 100vh * (16/9) */
+        height: 56.25vw; /* 100vw * (9/16) */
+        min-width: 100%;
+        min-height: 100%;
+        pointer-events: none;
+        z-index: 1; /* Iframe itself */
+    }
+    /* Vignette Overlay */
+    .video-container::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.95) 100%);
+        z-index: 2; /* Above iframe, below content */
+        pointer-events: none;
+    }
+    /* --- END VIDEO BACKGROUND --- */
+
+    /* --- Cover Section (Enhanced) --- */
+    #cover {
+        height: 100vh; display: flex; flex-direction: column;
+        justify-content: center; align-items: center; text-align: center;
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.99));
+        background-image:
+             linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.99)),
+             url('https://www.toptal.com/designers/subtlepatterns/uploads/denim.png');
+        background-blend-mode: overlay, normal;
+        padding: 40px 5%;
+        position: relative; z-index: 10;
+        border-bottom: 2px solid #1f1f1f;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+        overflow: hidden;
+        /* START VISIBLE (after preloader) */
+        opacity: 0; /* Start hidden, JS controls final visibility state via body.loaded */
+        visibility: hidden;
+        /* Smoother Fade-in */
+        transition: opacity 1.5s ease-in-out 0.8s, visibility 1.5s ease-in-out 0.8s; /* Adjusted delay slightly */
+    }
+    /* Applied by JS */
+    body.loaded #cover {
+        opacity: 1;
+        visibility: visible;
+    }
+    /* Inner border effect */
+     #cover::before {
+        content: '';
+        position: absolute;
+        top: 15px; left: 15px; right: 15px; bottom: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        pointer-events: none;
+        opacity: 0.6;
+        z-index: 1;
+     }
+    /* --- State applied by JS when navigating AWAY from cover --- */
+    #cover.hidden {
+         opacity: 0 !important; /* Ensure override */
+         visibility: hidden !important;
+         /* Animate height to 0 for a smoother disappearance before page content scrolls in */
+         height: 0;
+         overflow: hidden;
+         padding-top: 0; padding-bottom: 0; margin: 0;
+         border: none;
+         z-index: -2; /* Ensure it's truly out of the way */
+         /* Faster fade out */
+         transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out, height 0s linear 0.6s, padding 0.6s ease-in-out, margin 0.6s ease-in-out, border 0.6s ease-in-out;
+    }
+
+    #cover h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 4.2rem; color: #fdfdfd; margin-bottom: 0.8rem;
+        text-shadow: 0 0 10px rgba(0,0,0,0.6), 3px 3px 15px rgba(0,0,0,0.9);font-style: italic;
+        letter-spacing: 3px; font-weight: 700; text-align: center;
+        width: 95%; max-width: 1100px; position: relative; z-index: 2;
+        opacity: 0; /* Start hidden for animation */
+        animation: fadeInDownSmooth 1.8s ease-out 1.2s forwards; /* Adjusted delay for after cover fade-in */
+    }
+
+    #cover h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.1rem; color: #bdbdbd; margin-top: 0; margin-bottom: 40px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.85); font-style: italic;
+        font-weight: 400; letter-spacing: 1.5px; align-self: center;
+        text-transform: none; padding-left: 0; position: relative; z-index: 2;
+        opacity: 0; /* Start hidden for animation */
+        animation: fadeInUpSmooth 1.8s ease-out 1.5s forwards; /* Adjusted delay */
+    }
+
+    #explore-button {
+        display: inline-block;
+        font-family: 'Courier Prime', monospace; font-weight: 700;
+        color: rgba(220, 220, 220, 0.7); font-size: 1rem; text-decoration: none;
+        padding: 12px 26px; border: 1px solid rgba(220, 220, 220, 0.3);
+        border-radius: 4px; background-color: rgba(15, 15, 15, 0.7);
+        transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+        text-shadow: 0 0 8px rgba(0,0,0,0.7); letter-spacing: 1.5px;
+        text-transform: uppercase; cursor: pointer; margin-top: 30px;
+        position: relative; z-index: 2;
+        opacity: 0; /* Start hidden for animation */
+        animation: pulseGlow 3.5s infinite ease-in-out 2.7s, fadeInUpSmooth 1.5s ease-out 1.8s forwards; /* Combine pulse and fade-in, adjusted delay */
+    }
+    #explore-button:hover {
+        background-color: rgba(255, 255, 255, 0.1); color: #fff; border-color: rgba(255, 255, 255, 0.8);
+        animation-play-state: paused, running;
+        transform: scale(1.05); box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+    }
+    #explore-button:active {
+         transform: scale(1.02);
+         background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    @keyframes fadeInDownSmooth {
+        from { opacity: 0; transform: translateY(-50px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUpSmooth {
+        from { opacity: 0; transform: translateY(50px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+        0%, 100% {
+            box-shadow: 0 0 8px rgba(200, 200, 200, 0.15), 0 0 8px rgba(0,0,0,0.7);
+            transform: scale(1);
+             color: rgba(220, 220, 220, 0.7);
+        }
+        50% {
+             box-shadow: 0 0 18px rgba(255, 255, 255, 0.3), 0 0 8px rgba(0,0,0,0.7);
+             transform: scale(1.03);
+             color: rgba(240, 240, 240, 0.9);
+        }
+    }
+
+
+    /* --- Content Pages (Shared Styles & Visibility/Transitions) --- */
+    .page-section {
+        /* CRITICAL FOR TRANSITION: Start hidden and off-screen */
+        display: none; /* Controlled by JS */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        /* --- SMOOTH TRANSITION IN/OUT --- */
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out, visibility 0.7s ease-out;
+        min-height: 80vh;
+        padding-bottom: 50px; /* Space at the bottom */
+        position: relative; z-index: 5; /* Below cover, above video vignette */
+        background-color: #0a0a0a; /* Ensure solid background over video when page is active */
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAI0lEQVQIW2NkwAT/GdHE/sfAZkAAzMBgjIz/nW74T8YDLwMAcrmPU73zXwAAAABJRU5ErkJggg==');
+        background-repeat: repeat;
+    }
+    /* --- State applied by JS to make section visible --- */
+    .page-section.active {
+        /* display: block; --- Handled by JS BEFORE adding this class */
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        z-index: 6; /* Slightly higher z-index when active */
+    }
+
+
+    /* --- Page Header --- */
+    .page-header {
+        padding: 20px 5%;
+        background-color: rgba(10, 10, 10, 0.95);
+        border-bottom: 1px solid #222;
+        margin-bottom: 40px;
+        text-align: center;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.6);
+        position: relative; z-index: 3;
+    }
+    .page-header h1 {
+        font-family: 'Courier Prime', monospace;
+        font-size: 1.4rem; color: #a0a0a0;
+        letter-spacing: 2.5px; text-transform: uppercase;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+        font-weight: 400;
+    }
+    .page-header h1 strong { color: #dcdcdc; font-weight: 700; }
+
+    /* --- Content Wrapper --- */
+    .content-wrapper {
+        padding: 50px 8% 40px 8%;
+        max-width: 1100px; /* Default max width */
+        margin: 40px auto 0 auto;
+        background-color: rgba(18, 18, 18, 0.98);
+        background-image: url('https://www.transparenttextures.com/patterns/subtle-white-feathers.png');
+        background-blend-mode: overlay; background-size: auto;
+        backdrop-filter: blur(1px);
+        box-shadow: inset 0 0 15px rgba(0,0,0,0.6), 0 10px 30px rgba(0,0,0,0.75);
+        position: relative; z-index: 2;
+        border-radius: 5px; border: 1px solid #333;
+        border-top: 2px solid #444;
+    }
+
+    /* --- Specific override for Visuals page wrapper to make it wider --- */
+    #page-visuals .content-wrapper {
+        max-width: 1300px; /* INCREASED: Allows conspiracy board container to be wider */
+        padding-left: 4%; /* Adjust padding slightly for wider layout */
+        padding-right: 4%;
+        /* Keep other styles like background, shadow etc. from the default .content-wrapper */
+    }
+
+
+    /* --- CASE FILE Section Styles --- */
+     #case-file-section {
+        display: flex; flex-wrap: wrap; gap: 50px;
+        align-items: flex-start; margin-bottom: 40px;
+     }
+    .mugshot-container {
+        flex: 0 0 300px; text-align: center; position: relative;
+    }
+    .mugshot-container img {
+        width: 100%; max-width: 300px; height: auto;
+        border: 8px solid #080808;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.7), 0 6px 18px rgba(0,0,0,0.5);
+        transition: transform 0.4s ease, box-shadow 0.4s ease; display: block;
+    }
+    .mugshot-container img:hover {
+        transform: scale(1.05);
+        box-shadow: inset 0 0 6px rgba(0,0,0,0.5), 0 10px 30px rgba(255, 255, 255, 0.12);
+    }
+    .details-container {
+        flex: 1; min-width: 300px;
+    }
+    .details-container h2 {
+        margin-top: 0; margin-bottom: 1.5rem; font-size: 1.6rem;
+        border-bottom: 1px solid #555; color: #ccc;
+        padding-bottom: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px;
+        padding-left: 25px; position: relative;
+        font-family: 'Courier Prime', monospace; font-weight: 700;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+     }
+     .details-container h2::before {
+        content: '::'; position: absolute; left: 0; top: 50%; transform: translateY(-48%);
+        font-family: 'Courier Prime', monospace; color: #777;
+        font-size: 1.4rem; line-height: 1; font-weight: 700;
+     }
+     .details-container ul { list-style: none; padding: 0; margin-top: 1.5rem; }
+     .details-container li {
+         margin-bottom: 1rem; font-size: 1rem;
+         border-bottom: 1px dotted #444;
+         padding-bottom: 1rem;
+         border-radius: 5px;
+         transition: background-color 0.3s ease, color 0.3s ease;
+         font-family: 'Courier Prime', monospace;
+     }
+      .details-container li:hover {
+            background-color: rgba(255, 255, 255, 0.04);
+            color: #fff;
+        }
+     .details-container li strong {
+         color: #eaeaea;
+         display: inline-block;
+         min-width: 120px; /* Adjust as needed */
+         padding-right: 10px;
+         margin-right: 0;
+         font-family: 'Courier Prime', monospace;
+         font-weight: 700;
+         vertical-align: top;
+     }
+
+    /* --- General Content Styles --- */
+    main { font-family: 'Georgia', 'Times New Roman', serif; }
+
+    main h2 { /* Section Title within a page */
+        font-family: 'Playfair Display', serif;
+        font-size: 2.2rem; margin-top: 1rem; margin-bottom: 2rem;
+        border-bottom: 1px solid #666; padding-bottom: 0.8rem;
+        text-transform: uppercase; letter-spacing: 1.5px; color: #d8d8d8;
+        font-weight: 700; font-style: normal;
+        text-align: left; position: relative;
+         text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+    }
+    main h2::before {
+        content: '§'; position: absolute; left: -28px;
+        top: 50%; transform: translateY(-50%);
+        font-family: 'Georgia', serif; color: #888;
+        font-size: 2rem; font-weight: normal; opacity: 0.6;
+    }
+    main h3 {
+        font-family: 'Playfair Display', serif; font-size: 1.7rem;
+        margin-top: 2.5rem; margin-bottom: 1.5rem; color: #c8c8c8;
+        font-weight: 400; font-style: italic;
+        border-bottom: none; padding-bottom: 0;
+         text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+    }
+    main h4 {
+        font-family: 'Georgia', serif; font-size: 1.3rem;
+        margin-top: 2.2rem; margin-bottom: 1.1rem; color: #c0c0c0;
+        font-weight: bold; font-style: normal; text-transform: none;
+    }
+    main h5 {
+        font-family: 'Georgia', serif; font-size: 1.2rem;
+        margin-top: 2rem; margin-bottom: 0.8rem; color: #b5b5b5;
+        font-weight: bold; font-style: italic; text-transform: none;
+    }
+
+    p { margin-bottom: 1.3rem; color: #d0d0d0; font-size: larger; font-style: normal; }
+    strong { color: #ffffff; font-weight: bold; font-size: larger; font-style:normal ;} /* General strong tag style */
+    ul:not(.details-container ul) { list-style: none; padding-left: 0; margin-bottom: 1.2rem; }
+    li { margin-bottom: 0.1rem; }
+    .bulleted-list { list-style: disc; padding-left: 30px; margin-top: 1rem; margin-bottom: 1.5rem;}
+    .bulleted-list li { margin-bottom: 0.8rem; font-size: 1rem; color: #bbb;}
+    .section-divider { border: none; height: 1px; background: linear-gradient(to right, transparent, #444, transparent); margin: 3rem auto; width: 70%; }
+
+
+    /* References List Style */
+    .references-list { list-style: none; padding-left: 0; font-family: 'Courier Prime', monospace;}
+    .references-list li {
+        margin-bottom: 1.2rem; padding-left: 25px; position: relative;
+        font-size: 0.9rem; color: #b5b5b5;
+    }
+    .references-list li::before {
+        content: '>>'; position: absolute;
+        left: 0; top: 1px; color: #777; font-weight: bold;
+    }
+
+    /* --- VISUALS PAGE: Interview Video Section --- */
+    .interview-video-section {
+        margin: 0 auto 50px auto; /* Centered, with bottom margin */
+        padding: 20px;
+        max-width: 1000px; /* INCREASED: Allows video to be wider */
+        background-color: rgba(10, 10, 10, 0.85); /* Dark background */
+        border: 1px solid #333;
+        border-radius: 4px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.7);
+        position: relative;
+        z-index: 4; /* Above background elements */
+    }
+
+    .interview-video-wrapper {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        height: 0;
+        overflow: hidden;
+        margin-bottom: 15px; /* Space between video and caption */
+        border: 1px solid #282828; /* Subtle border around video */
+        border-radius: 3px;
+    }
+
+    .interview-video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .interview-caption {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 1.05rem;
+        color: #b0b0b0;
+        text-align: center;
+        margin: 0; /* Reset default margins */
+        line-height: 1.6;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+    }
+
+    /* --- Conspiracy Board Styles (Page 2 - Visuals) --- */
+    #conspiracy-board-container {
+        padding: 50px 3%; /* Slightly reduced side padding */
+        background: linear-gradient(rgba(8,8,8,0.7), rgba(8,8,8,0.7)), #1a1a1a;
+        margin-top: 30px; border-radius: 8px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.8); border: 1px solid #383838;
+        position: relative; /* Added for context */
+        z-index: 3; /* Below interview video */
+        /* Width is now governed by the wider #page-visuals .content-wrapper */
+    }
+    #conspiracy-board-container h3 {
+        text-align: center; margin-bottom: 40px; color: #bcbcbc;
+        font-style: normal; font-size: 1.7rem;
+        text-transform: uppercase; letter-spacing: 1.5px;
+        text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+        font-family: 'Courier Prime', monospace; font-weight: 700;
+    }
+
+    /* Frame Styling */
+    #conspiracy-board-frame {
+        width: 100%;
+        min-height: 100vh; /* INCREASED: Make frame taller */
+        background-color: #502a10; padding: 40px; /* Slightly increased padding */
+        box-shadow: inset 0 0 40px rgba(0,0,0,0.9), 0 0 35px rgba(0,0,0,0.8);
+        border-radius: 4px; position: relative;
+        background-image: linear-gradient(45deg, rgba(0,0,0,0.1) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.1) 75%), linear-gradient(-45deg, rgba(0,0,0,0.1) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.1) 75%);
+        background-size: 35px 35px;
+        opacity: 0; transform: scale(0.98);
+        /* Frame Animation: Now tied to parent .page-section.active */
+        transition: opacity 0.9s ease-out 0.3s, transform 0.9s ease-out 0.3s; /* Added slight delay */
+    }
+     /* Frame animation trigger - simpler rule */
+     #page-visuals.active #conspiracy-board-frame {
+         opacity: 1; transform: scale(1);
+     }
+
+    /* Corkboard Styling */
+    #conspiracy-board {
+        width: 100%;
+        height: calc(100vh - 80px); /* ADJUSTED: Based on increased frame padding and height */
+        position: relative;
+        background-color: #402211;
+        background-image:
+            url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAG0lEQVQYV2NkYGD4z4ALEwOMigEjASsGEBEAGKwC0/rq+voAAAAASUVORK5CYII='), /* Noise */
+            url('https://www.transparenttextures.com/patterns/otis-redding.png'); /* Cork */
+        background-blend-mode: overlay, normal;
+        background-size: 6px 6px, auto;
+        background-position: center center;
+        box-shadow: inset 0 0 65px rgba(0,0,0,0.98), inset 0 0 20px rgba(0,0,0,0.8);
+        overflow: hidden;
+        border: 2px solid #301505;
+        border-radius: 3px;
+    }
+    /* Board Vignette */
+    #conspiracy-board::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: radial-gradient(ellipse at center, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.75) 95%);
+        pointer-events: none;
+        z-index: 2; /* Above board, below items/strings */
+        border-radius: inherit;
+        mix-blend-mode: multiply;
+    }
+
+    /* Board items */
+    .board-item {
+        position: absolute; background-color: #fff;
+        box-shadow: 5px 5px 12px rgba(0, 0, 0, 0.55);
+        transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+        z-index: 3; /* Above board vignette */
+        overflow: hidden; border: 1px solid #a8a8a8;
+        filter: contrast(1) brightness(1);
+        /* --hover-rotate variable used in transform:hover */
+        --hover-rotate: 0deg;
+    }
+    .board-item:hover {
+        transform: scale(1.08) rotate(var(--hover-rotate, 0deg));
+        box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.65);
+        z-index: 10; /* Bring to front on hover */
+        filter: contrast(1.05) brightness(1.05);
+    }
+    /* (Other .board-item specific styles - photo, note, etc. - remain the same) */
+    .board-item img { display: block; width: 100%; height: auto; background-color: #ccc; min-height: 50px; object-fit: cover; border: 1px solid #ddd; background-image: url('data:image/gif;base64,R0lGODlhAQABAIAAAMLCwgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw=='); background-repeat: no-repeat; background-position: center; background-size: contain;}
+    .pin { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(250, 250, 250, 0.7); box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.6), inset 0 -2px 4px rgba(0,0,0,0.4); z-index: 5; } /* Above item */
+    .pin-red { background: radial-gradient(circle, #ff7b7b, #c62828); } .pin-blue { background: radial-gradient(circle, #6fcfff, #1565c0); }
+    .taped::before, .taped::after { content: ''; position: absolute; width: 48%; height: 20px; background-color: rgba(255, 224, 130, 0.9); transform: rotate(-15deg); box-shadow: 1px 1px 5px rgba(0,0,0,0.4); border-left: 1px dashed rgba(0,0,0,0.25); border-right: 1px dashed rgba(0,0,0,0.25); z-index: 6; mix-blend-mode: multiply; filter: sepia(20%); } /* Above item */
+    .taped::before { top: -8px; left: 2%; } .taped::after { top: -11px; right: 2%; transform: rotate(13deg); }
+    /* Missing Poster */
+    .missing-poster { background-color: #fffef5; padding: 12px; border-color: #a0a0a0; display: flex; align-items: center; filter: sepia(10%) contrast(0.95); }
+    .poster-img-container { width: 40%; margin-right: 12px; flex-shrink: 0; } .poster-img-container img { min-height: 75px; }
+    .poster-text { flex-grow: 1; font-family: 'Courier Prime', monospace; font-size: 0.85rem; color: #333; }
+    .poster-text span.text-line { height: 6px; background-color: #909090; margin-top: 6px; display: block; width: 100%; }
+    .poster-text span.short { width: 55%; } .poster-text span.med { width: 80%; }
+    /* Silhouette */
+    .silhouette-photo { background-color: #060606; padding: 7px; border-color: #777; filter: grayscale(50%) contrast(1.1); } .silhouette-photo img { min-height: 85px; }
+    /* Sticky Notes */
+    .sticky-note { padding: 14px; font-size: 0.8rem; line-height: 1.45; text-align: center; color: #333; font-family: 'Comic Sans MS', cursive, sans-serif; text-shadow: 1px 1px 1px rgba(0,0,0,0.1); } /* Adjusted font size slightly */
+    .note-yellow { background-color: #fff8b0; } .note-green { background-color: #b0e0b3; } .note-blue { background-color: #add8e6;} .note-red { background-color: #ffcccb; }
+    /* Map Piece */
+    .map-piece { background-color: #f9f0e2; border-color: #b59f75; min-height: 100px; background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2Y5ZjBlMiIvPjxsaW5lIHgxPSIwIiB5MT0iMjUiIHgyPSIxMDAiIHkyPSIyNSIgc3Ryb2tlPSIjZGRjYmEiIHN0cm9rZS13aWR0aD0iMSIvPjxsaW5lIHgxPSIwIiB5MT0iNTAiIHgyPSIxMDAiIHkyPSI1MCIgc3Ryb2tlPSIjZGRjYmEiIHN0cm9rZS13aWR0aD0iMSIvPjxsaW5lIHgxPSIwIiB5MT0iNzUiIHgyPSIxMDAiIHkyPSI3NSIgc3Ryb2tlPSIjZGRjYmEiIHN0cm9rZS13aWR0aD0iMSIvPjxsaW5lIHgxPSIyNSIgeTE9IjAiIHgyPSIyNSIgeTI9IjEwMCIgc3Ryb2tlPSIjZGRjYmEiIHN0cm9rZS13aWR0aD0iMSIvPjxsaW5lIHgxPSI1MCIgeTE9IjAiIHgyPSI1MCIgeTI9IjEwMCIgc3Ryb2tlPSIjZGRjYmEiIHN0cm9rZS13aWR0aD0iMSIvPjxsaW5lIHgxPSI3NSIgeTE9IjAiIHgyPSI3NSIgeTI9IjEwMCIgc3Ryb2tlPSIjZGRjYmEiIHN0cm9rZS13aWR0aD0iMSIvPjwvc3ZnPg=='); background-size: 25px 25px; background-position: center; filter: sepia(30%); }
+    /* Paper Note */
+    .paper-note { padding: 14px 20px; border-color: #b8b8b8; background-color: #fdfdfd; font-family: 'Courier Prime', monospace; font-size: 0.9rem; filter: brightness(0.98); }
+    .paper-note span.text-line { height: 2px; background-color: #707070; margin-top: 8px; display: block; width: 100%; border-radius: 1px; }
+    .paper-note span.short { width: 45%; } .paper-note span.med { width: 75%; } .paper-note span.long { width: 98%; }
+    /* Blueprint Piece */
+    .blueprint-piece { background-color: #5d7287; border-color: #495465; padding: 14px; min-height: 100px; background-size: 20px 20px; box-shadow: inset 0 0 18px rgba(0,0,0,0.65); background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.15), rgba(255,255,255,0.15) 1px, transparent 1px, transparent 10px), repeating-linear-gradient(-45deg, rgba(255,255,255,0.15), rgba(255,255,255,0.15) 1px, transparent 1px, transparent 10px); filter: saturate(0.8); }
+    /* Newspaper Clipping */
+    .newspaper-clipping { background-color: #ececec; padding: 12px; border-color: #a5a5a5; position: relative; font-size: 0.8rem; color: #252525; font-family: 'Times New Roman', Times, serif; filter: sepia(15%) contrast(0.9); } .newspaper-clipping::after { content: ''; position: absolute; bottom: -7px; left: 0; right: 0; height: 14px; background: linear-gradient(to right bottom, transparent 49%, #ececec 50%), linear-gradient(-45deg, #ececec 40%, #b0b0b0 50%, #ececec 60%); background-size: 14px 14px; background-repeat: repeat-x; }
+    .clip-img-container { margin-bottom: 7px; } .clip-img-container img { min-height: 40px; border: 1px solid #ccc; }
+    .clip-text span.text-line { height: 5px; background-color: #b5b5b5; margin-top: 5px; display: block; width: 100%; }
+    .clip-text span.short { width: 55%; } .clip-text span.med { width: 80%; }
+    /* Car Photo */
+    .car-photo { background-color: #fff; padding: 12px 12px 28px 12px; border-color: #b5b5b5; text-align: center; filter: grayscale(30%) contrast(0.95); } .car-img-container { margin-bottom: 10px; } .car-img-container img { min-height: 75px; border: 1px solid #c5c5c5; } .car-photo .caption { font-family: 'Courier Prime', monospace; font-size: 0.9rem; color: #505050; margin-top: 7px; }
+    /* Photo Item (Generic) */
+    .photo-item { background-color: #fff; padding: 10px 10px 25px 10px; border: 1px solid #aaa; filter: sepia(20%) brightness(0.95); } .photo-item img { min-height: 100px; border: none; margin-bottom: 8px; } .photo-item .caption { font-family: 'Courier Prime', monospace; font-size: 0.8rem; color: #161515; text-align: center; }
+
+
+    /* Item Positions (Corrected and Adjusted for potentially wider board) */
+    #cb-item1 { top: 5%; left: 4%; width: 18%; transform: rotate(-5deg); --hover-rotate: -2deg; } /* Slightly smaller % width */
+    #cb-item2 { top: 8%; left: 25%; width: 12%; transform: rotate(8deg); --hover-rotate: 5deg; z-index: 4;} /* Note, Adjusted left, smaller width */
+    #cb-item3 { top: 3%; left: 42%; width: 13%; transform: rotate(3deg); --hover-rotate: -1deg; } /* Photo, Adjusted left, smaller width */
+    #cb-item4 { top: 5%; left: 60%; width: 11%; transform: rotate(-2deg); --hover-rotate: 2deg; } /* Photo, Adjusted left, smaller width */
+    #cb-item5 { top: 25%; left: 88%; width: 9%; transform: rotate(-6deg); --hover-rotate: -3deg; z-index: 5; } /* Note blue, Adjusted left, smaller width */
+    /* Item 6 removed */
+    #cb-item7 { top: 37%; left: 65%; width: 13%; transform: rotate(5deg); z-index: 5; --hover-rotate: 2deg;} /* Photo ?, Adjusted left, smaller width */
+    #cb-item8 { top: 48%; left: 48%; width: 9%; transform: rotate(-10deg); --hover-rotate: -7deg; z-index: 6; } /* Note red, Adjusted left, smaller width */
+    #cb-item9 { top: 77%; left: 7%; width: 17%; transform: rotate(3deg); --hover-rotate: -1deg; } /* Missing Poster, Adjusted width */
+    #cb-item10 { top: 72%; left: 27%; width: 19%; height: 160px; transform: rotate(-6deg); --hover-rotate: -3deg; } /* Photo - Apartments, Adjusted left/width */
+    #cb-item11 { top: 80%; left: 48%; width: 9%; transform: rotate(10deg); --hover-rotate: 7deg; } /* Note green, Adjusted left/width */
+    #cb-item12 { top: 48%; left: 78%; width: 16%; transform: rotate(3deg); padding-bottom: 10px; --hover-rotate: -1deg; } /* Newspaper, Adjusted left/width */
+    #cb-item13 { top: 22%; left: 24%; width: 13%; transform: rotate(-4deg); --hover-rotate: 1deg; } /* Photo - Army, Adjusted left/width */
+    #cb-item14 { top: 65%; left: 52%; width: 11%; transform: rotate(8deg); --hover-rotate: 5deg; } /* Note yellow, Adjusted left/width */
+    #cb-item15 { top: 48%; left: 5%; width: 13%; transform: rotate(2deg); z-index: 4; --hover-rotate: -1deg; } /* Photo - Dissection, Adjusted width */
+    #cb-item16 { top: 2%; right: 3%; width: 9%; transform: rotate(5deg); --hover-rotate: 2deg; left: auto;} /* Note red - Brain, Adjusted width */
+
+    /* Strings Styling */
+    .string {
+        position: absolute;
+        height: 2px;
+        background: linear-gradient(to right, #8a1d1d, #a01b1b);
+        transform-origin: top left;
+        z-index: 2.5; /* PRECISELY between vignette (2) and items (3) */
+        box-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+        pointer-events: none;
+        opacity: 0.55;
+        filter: brightness(1.5);
+    }
+    /* String Positions (Adjusted slightly for new item positions/widths) */
+     #cb-string1 { top: 14%; left: 19%; width: 10%; transform: rotate(45deg); } /* item1 to item2 */
+     #cb-string2 { top: 12%; left: 34%; width: 11%; transform: rotate(15deg); } /* item2 to item3 */
+     #cb-string3 { top: 8%; left: 52%; width: 10%; transform: rotate(10deg); }  /* item3 to item4 */
+     #cb-string4 { top: 15%; left: 48%; width: 19%; transform: rotate(-20deg); } /* item3 to item7 */
+     #cb-string5 { top: 30%; left: 84%; width: 10%; transform: rotate(-55deg); } /* item5 to item12 */
+     #cb-string6 { top: 53%; left: 12%; width: 16%; transform: rotate(55deg); } /* item15 to item9 */
+     #cb-string7 { top: 32%; left: 32%; width: 16%; transform: rotate(-30deg); } /* item13 to item10 */
+     #cb-string8 { top: 50%; left: 54%; width: 8%; transform: rotate(-10deg); } /* item8 to item14 */
+     #cb-string9 { top: 42%; left: 16%; width: 13%; transform: rotate(55deg); } /* item15 towards item10 center */
+     #cb-string10 { top: 80%; left: 20%; width: 9%; transform: rotate(25deg); } /* item9 to item10 */
+     #cb-string11 { top: 78%; left: 41%; width: 9%; transform: rotate(20deg); } /* item10 to item11 */
+     #cb-string12 { top: 52%; left: 73%; width: 7%; transform: rotate(-18deg); } /* item7 to item12 */
+     #cb-string13 { top: 15%; left: 70%; width: 19%; transform: rotate(45deg); } /* item4 to item5 */
+     #cb-string14 { top: 58%; left: 57%; width: 10%; transform: rotate(50deg); } /* item14 towards item7 */
+     #cb-string15 { top: 20%; left: 33%; width: 12%; transform: rotate(-25deg); } /* item13 to item3 */
+     #cb-string16 { top: 30%; left: 56%; width: 12%; transform: rotate(15deg); } /* item8 to item7 */
+     #cb-string17 { top: 5%; left: 86%; width: 7%; transform: rotate(-45deg); } /* item16 towards item5 */
+    /* Reconnecting may need more fine tuning based on visual look */
+
+
+    /* --- Conspiracy Board Caption --- */
+    .board-caption {
+        margin-top: 45px;
+        padding: 25px 6%;
+        text-align: center;
+        max-width: 850px; /* Kept max-width for readability */
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+        background-color: rgba(15, 15, 15, 0.7);
+        border-top: 1px solid #4a4a4a;
+        border-bottom: 1px solid #4a4a4a;
+        box-shadow: inset 0 0 12px rgba(0,0,0,0.5);
+        border-radius: 4px;
+        backdrop-filter: blur(2px);
+        z-index: 3; /* Keep above conspiracy board elements */
+    }
+    .board-caption p {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 1.15rem;
+        color: #c5c5c5;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+    .caption-divider {
+        border: none; height: 1px;
+        background: linear-gradient(to right, transparent, #777, transparent);
+        width: 60%; margin: 0 auto; opacity: 0.6;
+    }
+
+    /* --- Page Navigation & Number --- */
+    .page-navigation {
+        display: flex; justify-content: space-between; align-items: center;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 1px solid #383838;
+    }
+    .page-nav-button {
+        display: inline-block; padding: 10px 20px;
+        background-color: rgba(35, 35, 35, 0.8); color: #a5a5a5;
+        border: 1px solid #484848; text-decoration: none;
+        font-family: 'Courier Prime', monospace; text-transform: uppercase;
+        font-size: 0.85rem; letter-spacing: 1.2px; border-radius: 3px;
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+        cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+    .page-nav-button:hover {
+        background-color: rgba(55, 55, 55, 0.9); color: #eee; border-color: #666;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+    }
+    .page-nav-button:active {
+         transform: translateY(0px) scale(0.99);
+         background-color: rgba(45, 45, 45, 0.85);
+         box-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+    .page-nav-button.prev::before { content: '<< '; margin-right: 5px; opacity: 0.8;}
+    .page-nav-button.next::after { content: ' >>'; margin-left: 5px; opacity: 0.8;}
+    /* Added state for hiding nav buttons more robustly */
+    .page-nav-button.hidden {
+         visibility: hidden;
+         opacity: 0;
+         pointer-events: none;
+         transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    .page-number {
+        text-align: right;
+        margin-top: 30px;
+        padding-top: 15px;
+        font-size: 0.8rem;
+        color: #666;
+        font-family: 'Courier Prime', monospace;
+    }
+
+    /* Animation Base Styles */
+    .anim-on-scroll {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.8s ease-out 0.2s, transform 0.8s ease-out 0.2s, visibility 0.8s ease-out 0.2s; /* Add visibility */
+        transition-delay: 0.1s; /* Small delay before starting */
+    }
+
+    .anim-fade-in-up { /* Add upward movement */
+         transform: translateY(30px);
+    }
+    /* Class added by JS to TRIGGER the animation */
+    .start-anim {
+         opacity: 1;
+         visibility: visible;
+         transform: translateY(0); /* Moves back to original position if anim-fade-in-up was used */
+    }
+
+    /* ------------- RESPONSIVE DESIGN ------------- */
+    @media (max-width: 1350px) { /* Adjusted breakpoint for wider content wrapper */
+         #page-visuals .content-wrapper {
+             max-width: 95%; /* Use percentage below the large fixed width */
+             padding-left: 2%;
+             padding-right: 2%;
+         }
+         #conspiracy-board-frame {
+             min-height: 95vh; /* Slightly reduce min-height on smaller large screens */
+         }
+         #conspiracy-board {
+             height: calc(95vh - 80px); /* Adjust height calc */
+         }
+    }
+
+    @media (max-width: 992px) {
+         #cover h1 { font-size: 3.5rem; letter-spacing: 2px; }
+         #cover h2 { font-size: 1.8rem; }
+         main h2 { font-size: 1.9rem; } main h3 { font-size: 1.5rem; } main h4 { font-size: 1.2rem; }
+         .content-wrapper { padding: 50px 6% 40px 6%; max-width: 90%; } /* Ensure default wrapper shrinks */
+         #page-visuals .content-wrapper { max-width: 95%; } /* Already set above, confirms override */
+         #case-file-section { gap: 40px; }
+         .mugshot-container { flex-basis: 280px; }
+         main h2::before { left: -20px; font-size: 1.8rem;}
+         .interview-video-section { max-width: 95%; padding: 15px; margin-bottom: 40px; } /* Adjust max-width */
+         .interview-caption { font-size: 1rem; }
+         #conspiracy-board-container { padding: 40px 2%; } /* Adjust padding */
+         #conspiracy-board-frame { min-height: 85vh; padding: 25px; }
+         #conspiracy-board { height: calc(85vh - 50px); }
+         .details-container li strong { min-width: 115px; }
+         .page-number { margin-top: 25px; padding-top: 10px; font-size: 0.8rem; }
+    }
+
+    @media (max-width: 768px) {
+        body { line-height: 1.6; }
+        #cover h1 { font-size: 2.8rem; letter-spacing: 1.5px; }
+        #cover h2 { font-size: 1.5rem; margin-bottom: 30px;}
+        #explore-button { font-size: 0.9rem; padding: 11px 22px; letter-spacing: 1.2px;}
+        #cover::before { top: 10px; left: 10px; right: 10px; bottom: 10px; }
+
+        .page-header h1 { font-size: 1.2rem; letter-spacing: 2px;}
+        .content-wrapper { padding: 40px 5% 30px 5%; margin: 30px auto 0 auto; border-radius: 4px; max-width: 95%;} /* Ensure max-width applies */
+        #page-visuals .content-wrapper { margin-top: 10px; padding: 0 2%; } /* Maintain specific padding for visuals */
+
+        main h2 { font-size: 1.7rem; margin-bottom: 1.5rem;}
+        main h2::before { display: none; }
+        main h3 { font-size: 1.4rem; }
+        main h4 { font-size: 1.1rem; }
+        .section-divider { margin: 2rem auto; width: 80%; }
+
+        #case-file-section { flex-direction: column; align-items: center; gap: 30px; }
+        .mugshot-container { flex-basis: auto; width: 80%; max-width: 280px; margin: 0 auto; }
+        .details-container { min-width: unset; width: 100%; }
+        .details-container h2 { font-size: 1.4rem; padding-left: 0; text-align: center; letter-spacing: 1.2px; }
+        .details-container h2::before { display: none; }
+        .details-container li { font-size: 0.9rem; }
+        .details-container li strong { min-width: 105px; padding-right: 8px; }
+
+        /* Interview Video Mobile */
+        .interview-video-section { padding: 10px; margin-bottom: 30px; max-width: 100%;} /* Ensure full width */
+        .interview-caption { font-size: 0.95rem; }
+
+        /* Conspiracy board mobile adjustments */
+        #conspiracy-board-container { padding: 30px 2%; margin-top: 20px; }
+        #conspiracy-board-container h3 { font-size: 1.4rem; margin-bottom: 25px; letter-spacing: 1.2px;}
+        #conspiracy-board-frame { min-height: auto; padding: 15px; background-image: none; }
+        #conspiracy-board {
+             height: auto !important; min-height: 75vh; /* Adjusted min height */
+             display: flex !important; flex-wrap: wrap !important;
+             justify-content: space-around !important; align-items: flex-start !important;
+             position: relative !important; /* Still relative for vignette */
+             padding: 20px 15px !important; /* More padding */
+             box-shadow: inset 0 0 20px rgba(0,0,0,0.8) !important;
+             overflow: visible;
+             /* Keep textures and vignette */
+             background-color: #402211;
+             background-image:
+                url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAG0lEQVQYV2NkYGD4z4ALEwOMigEjASsGEBEAGKwC0/rq+voAAAAASUVORK5CYII='),
+                url('https://www.transparenttextures.com/patterns/otis-redding.png');
+             background-blend-mode: overlay, normal;
+             background-size: 6px 6px, auto;
+             background-position: center center;
+         }
+         #conspiracy-board::after { /* Keep vignette */
+             content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+             background: radial-gradient(ellipse at center, rgba(11, 10, 10, 0.8) 45%, rgba(0,0,0,0.75) 95%);
+             pointer-events: none; z-index: 2; border-radius: inherit;
+             mix-blend-mode: multiply;
+          }
+       .board-item {
+           position: relative !important; /* MUST be relative for stacking flow */
+           transform: none !important;
+           margin: 12px 5px !important; /* Adjust spacing */
+           width: 46% !important; /* Maintain approx two columns */
+           height: auto !important;
+           min-width: 135px !important;
+           box-shadow: 3px 3px 8px rgba(0,0,0,0.5) !important;
+           z-index: 3 !important; /* Above vignette */
+           transition: transform 0.25s ease, box-shadow 0.25s ease;
+       }
+       .board-item:hover {
+           transform: scale(1.04) !important;
+           box-shadow: 5px 5px 12px rgba(0,0,0,0.6) !important;
+           filter: none !important;
+           z-index: 4 !important; /* Above other items */
+       }
+       .string { display: none !important; } /* Strings don't make sense in flex layout */
+       .pin { top: -7px !important; left: 50% !important; transform: translateX(-50%) !important; width: 12px !important; height: 12px !important; z-index: 5 !important;} /* Smaller, still above item */
+       /* Mobile font adjustments for board items */
+       .poster-text, .paper-note, .newspaper-clipping, .car-photo .caption, .photo-item .caption { font-size: 0.7rem; }
+       .sticky-note { font-size: 0.75rem; padding: 8px;} /* Adjusted padding/size */
+       .missing-poster, .silhouette-photo, .newspaper-clipping, .car-photo, .photo-item { padding: 8px; padding-bottom: 15px; } /* Adjust padding for container items */
+       .poster-img-container { height: 50px; margin-right: 6px; width: 35%; }
+       .silhouette-photo img, .clip-img-container img, .car-img-container img, .photo-item img { min-height: 50px; }
+
+       /* Stacked Nav */
+       .page-navigation { flex-direction: column; gap: 15px; margin-top: 35px; } /* Increased top margin */
+       .page-nav-button { width: 80%; text-align: center; }
+       /* Make hidden button invisible but take space */
+       .page-nav-button.hidden {
+             border-color: transparent; background-color: transparent;
+             box-shadow: none; color: transparent;
+             width: 80%; /* Match width */
+             pointer-events: none; /* Still not clickable */
+             visibility: visible; /* Make it take up space */
+             opacity: 0; /* Keep it invisible content-wise */
+             padding: 10px 20px; /* Match padding */
+             margin: 0; /* Reset margin if any */
+             line-height: inherit; /* Match line height */
+             height: auto; /* Match height */
+             position: relative; /* Ensure pseudo-elements don't show */
+       }
+        .page-nav-button.hidden::before, .page-nav-button.hidden::after { display: none; } /* Hide arrows */
+
+       .page-number { text-align: center; margin-top: 20px; padding-top: 10px;} /* Centered page number */
+    }
+
+    @media (max-width: 480px) {
+          #preloader { font-size: 1rem; padding: 10px;}
+          #cover h1 { font-size: 2.2rem; letter-spacing: 1px;}
+          #cover h2 { font-size: 1.2rem; }
+          #explore-button { font-size: 0.8rem; padding: 9px 18px; letter-spacing: 1px;}
+          .content-wrapper { padding: 30px 4% 25px 4%;}
+          main h2 { font-size: 1.5rem; } main h3 { font-size: 1.2rem; } main h4 { font-size: 1rem; }
+          /* Stack labels */
+          .details-container li strong {
+              display: block;
+              margin-bottom: 5px;
+              min-width: unset;
+              padding-right: 0;
+              font-size: 0.9rem; /* Smaller label */
+          }
+          .details-container li { padding-left: 10px; font-size: 0.85rem; } /* Indent value */
+
+          /* Interview Video */
+          .interview-video-section { padding: 8px; margin-bottom: 25px; }
+          .interview-caption { font-size: 0.85rem; }
+
+          /* Board items: Wider on smallest screens */
+          .board-item { width: 90% !important; }
+          #conspiracy-board { min-height: 80vh;} /* More height needed */
+          #conspiracy-board-container h3 { font-size: 1.2rem; letter-spacing: 1px;}
+
+          .page-nav-button { font-size: 0.8rem; padding: 9px 16px; width: 90%; letter-spacing: 1px;}
+           /* Adjust hidden button size */
+           .page-nav-button.hidden {
+               padding: 9px 16px; width: 90%;
+            }
+
+           .page-number { font-size: 0.75rem; margin-top: 20px; padding-top: 8px;}
+    }
+
+</style>
+
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+    <div class="loader-text">Loading Jeffery Dahmer Case File</div>
+</div>
+
+<!-- Background Video -->
+<div class="video-container">
+    <iframe
+        src="https://www.youtube.com/embed/Mi9T95rqpIw?autoplay=1&mute=1&loop=1&playlist=Mi9T95rqpIw&controls=0&showinfo=0&modestbranding=1&rel=0&iv_load_policy=3&enablejsapi=1"
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen
+        title="Background Video">
+    </iframe>
+</div>
+
+<!-- Cover Page -->
+<header id="cover"> <!-- Initial state is visible after preloader -->
+    <h1>Echoes of Darkness</h1>
+    <h2>The Jeffrey Dahmer Case File</h2>
+    <button id="explore-button" data-target="page-overview">Case File</button>
+</header>
+
+<!-- Main Content Area for Pages -->
+<main id="main-content">
+
+    <!-- Page 1: Overview -->
+    <div id="page-overview" class="page-section">
+        <header class="page-header">
+             <h1>Echoes of Darkness - Case File: <strong>JD1978001</strong></h1>
+        </header>
+        <div class="content-wrapper">
+            <section id="case-file-section">
+                 <div class="mugshot-container anim-on-scroll anim-fade-in">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Jeffrey_Dahmer_Milwaukee_Police_1991_mugshot.jpg" alt="Jeffrey Dahmer Mugshot, July 1991">
+                 </div>
+                 <div class="details-container anim-on-scroll anim-fade-in-up">
+                    <h2>Subject Details</h2>
+                    <ul>
+                        <li><strong>Name</strong>: Jeffrey Lionel Dahmer</li>
+                        <li><strong>Aliases</strong>: Milwaukee Cannibal, Milwaukee Monster</li>
+                        <li><strong>Born</strong>: May 21, 1960</li>
+                        <li><strong>Birthplace</strong>: Milwaukee, Wisconsin, U.S.</li>
+                        <li><strong>Deceased</strong>: November 28, 1994 (Age 34)</li>
+                        <li><strong>Cause</strong>: Homicide</li>
+                        <li><strong>Parents</strong>: Lionel Dahmer, Joyce Dahmer</li>
+                        <li><strong>Siblings</strong>: David Dahmer</li>
+                    </ul>
+                 </div>
+            </section>
+            <hr class="section-divider anim-on-scroll anim-fade-in">
+            <section id="introduction-section">
+                <h2 class="anim-on-scroll anim-fade-in-up">Case Introduction</h2>
+                <p class="anim-on-scroll anim-fade-in-up">Jeffrey Dahmer is one of the most notorious American serial killers and sex offenders, responsible for the murder of seventeen men aged 14 to 33 from 1978 to 1991. His crimes were brutal, involving murder, necrophilia (being sexually attracted to corpses), rape, and cannibalism. He was arrested on July 22, 1991, at 11:30 pm. He was diagnosed with borderline personality disorder and schizotypal personality disorder. However, he was found legally sane at his trial and was sentenced to life imprisonment on February 17, 1992. Dahmer was killed by a fellow inmate at the prison on November 28, 1994. </p>
+                <p class="anim-on-scroll anim-fade-in-up">Jeffrey Dahmer grew up in a family that appeared loving and perfectly normal. He has a child, suffered from neglect, isolation, and feelings of abandonment from his family, and had a Hernia operation at age 4, he had to go through a lot alone without a lot of support from his family. While interviews with his family describe him as a happy young boy with a love for animals and nature, they also reveal an unsettling and inexplicable darkness that gradually emerged within him (Dahmer, 1994). This case file delves into Jeffrey Dahmer’s early stages of development as evidence, how a childhood filled with neglect, instability, and emotional isolation may have contributed to the making of a serial killer.</p>
+            </section>
+            <div class="page-navigation anim-on-scroll anim-fade-in">
+                <!-- Prev button IS hidden correctly on the first page via CSS/JS -->
+                <button class="page-nav-button prev hidden" data-target="cover">Cover Page</button>
+                <button class="page-nav-button next" data-target="page-visuals">Next: Overview</button> <!-- Corrected label for consistency -->
+            </div>
+             <div class="page-number">Page 1 of 6</div> <!-- UPDATED Page Number -->
+        </div>
+    </div>
+
+    <!-- Page 2: Visuals -->
+    <div id="page-visuals" class="page-section">
+         <header class="page-header">
+             <h1>Echoes of Darkness - Case File: <strong>JD1978001</strong></h1>
+        </header>
+        <main>
+            <!-- The content-wrapper now uses specific wider styles -->
+            <section class="content-wrapper">
+                <h2 class="anim-on-scroll anim-fade-in-up">Case Overview & Visual Evidence</h2> <!-- Slightly adjusted title -->
+
+                <!-- Interview Video Section (Now wider due to parent container and its own max-width increase) -->
+                 <section class="interview-video-section anim-on-scroll anim-fade-in-up">
+                    <div class="interview-video-wrapper">
+                        <iframe
+                            width="100%" height="315"
+                            src="https://www.youtube.com/embed/6tSxuyM93Js"
+                            title="YouTube video player - Jeffrey Dahmer Interview with Stone Philips"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>4
+                    </div>
+                </section>
+        
+             <div class="board-caption anim-on-scroll anim-fade-in-up">
+                <p class="interview-caption">Jeffrey Dahmer's interview with Stone Philips: "In this interview, Jeffrey Dahmer takes full responsibility for his crimes and does not blame his parents or environment. While this shows his acceptance and remorse, it does not erase the significant impact of his early life experiences on shaping his behaviour and actions.</p>
+                <hr class="caption-divider">
+             </div>
+
+                <!-- Conspiracy Board Section (Now wider and taller) -->
+                 <div id="conspiracy-board-container" class="anim-on-scroll anim-fade-in">
+                     <h3 class="anim-on-scroll anim-fade-in-up">Investigative Board</h3>
+                       <div id="conspiracy-board-frame">
+                          <div id="conspiracy-board">
+                              <!-- Board Items (IDs Corrected for CSS Targeting, positions/sizes adjusted) -->
+                              <div id="cb-item1" class="board-item photo-item"> <div class="pin pin-red"></div> <img src="https://www.jsonline.com/gcdn/presto/2022/09/28/PMJS/7a8300c2-5556-4cb3-be7b-ba185f3ed3fc-Historic_mjd00301.jpg?width=1733&height=1168&fit=crop&format=pjpg&auto=webp" alt="Dahmer Family Photo"> <div class="caption">Early Home Life? <br> Neglect, feelings of abadonment</div> </div>
+                              <div id="cb-item2" class="board-item sticky-note note-yellow taped"> <span>Parental Conflict?<br>Maternal Instability?<br>Prenatal drug Exposure?</span> </div>
+                              <div id="cb-item15" class="board-item photo-item"> <div class="pin pin-red"></div> <img src="https://images.ctfassets.net/pujs1b1v0165/44yE3kXUxD9jkkLnfGxkTG/211b6b0f4a03893883fc7ada9ffb631f/nostril-to-caudal-eating-fishes-frontal-body-cavity.jpg?w=1280" alt="Animal dissection illustration"> <div class="caption">Amateur taxidermy? </div> </div>
+                              <div id="cb-item9" class="board-item missing-poster"> <div class="pin pin-red"></div> <div class="poster-text">Doing a dahmer? <br> alcholic at his high school</div> </div>
+                              <div id="cb-item3" class="board-item photo-item"> <div class="pin pin-blue"></div> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoBNrwrwfCx9_J2s-NYrrF0F46ZJyaOS-fIw&s" alt="Steven Hicks photo (victim)"> <div class="caption">"Hicks"<br>First Murder at age of 18</div> </div>
+                              <div id="cb-item10" class="board-item photo-item"> <div class="pin pin-blue"></div> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwVdqsQZg-aiHyp-i74PqPiU3Ue4Q2DiGGY5dhscdH25bIlq4-2w7BEecPb8SOLt8eyno&usqp=CAU" alt="Oxford Apartments"> <div class="caption">Oxford Apartments</div> </div>
+                              <div id="cb-item4" class="board-item photo-item"> <div class="pin pin-red"></div> <img src="https://my.clevelandclinic.org/-/scassets/images/org/health/articles/16266-inguinal-hernia" alt="Hernia illustration"> <div class="caption">Hernia Surgery<br>Trauma?</div> </div>
+                              <div id="cb-item7" class="board-item photo-item"> <div class="pin pin-red"></div> <img src="https://d7hftxdivxxvm.cloudfront.net/?height=662&quality=50&resize_to=fit&src=https%3A%2F%2Fd32dm0rphc51dk.cloudfront.net%2FskDUsJzMWfsH_fIw5G5nhQ%2Fnormalized.jpg&width=800" alt="Question mark"> <div class="caption" style="font-size: 0.75rem;">Development of <br>Morbid Interests?<br>Necrophilia?<br>Splanchnophilia?</div> </div>
+                              <div id="cb-item13" class="board-item photo-item"> <div class="pin pin-blue"></div> <img src="https://i.pinimg.com/736x/09/14/d8/0914d8373c9fd397f6c31c1991b1fc79.jpg" alt="Generic Army Medic Training"> <span class="caption">Army/Medical Training?<br>(Skills Acquired)</span> </div>
+                              <div id="cb-item12" class="board-item newspaper-clipping"> <div class="pin pin-blue"></div> <div class="clip-img-container"><img src="https://media.cnn.com/api/v1/images/stellar/prod/130712154537-05-serial-killers.jpg?q=w_1820,h_2440,x_0,y_0,c_fill" alt="Dahmer arrest photo"></div> <div class="clip-text">Arrest - July '91</div> </div>
+                              <div id="cb-item11" class="board-item sticky-note note-green"> <span>Alcohol Abuse Start?</span> </div>
+                              <div id="cb-item14" class="board-item sticky-note note-yellow"> <span>Isolation Factor / Abandonment Fears?</span> </div>
+                              <div id="cb-item8" class="board-item sticky-note note-red taped"> <span>Motive:<br>Control/<br>Possession?</span> </div>
+                              <div id="cb-item5" class="board-item sticky-note note-blue"> <div class="pin pin-blue"></div> <span>Attachment Issues?<br> Sibling Birth Impact?</span> </div>
+                              <div id="cb-item16" class="board-item sticky-note note-red"> <div class="pin pin-blue"></div> <span>Brain Study Blocked?</span> </div>
+
+                              <!-- Strings (Visually adjusted based on item positions) -->
+                              <div id="cb-string1" class="string"></div> <div id="cb-string2" class="string"></div> <div id="cb-string3" class="string"></div>
+                              <div id="cb-string4" class="string"></div> <div id="cb-string5" class="string"></div> <div id="cb-string6" class="string"></div>
+                              <div id="cb-string7" class="string"></div> <div id="cb-string8" class="string"></div> <div id="cb-string9" class="string"></div>
+                              <div id="cb-string10" class="string"></div><div id="cb-string11" class="string"></div><div id="cb-string12" class="string"></div>
+                              <div id="cb-string13" class="string"></div><div id="cb-string14" class="string"></div><div id="cb-string15" class="string"></div>
+                              <div id="cb-string16" class="string"></div><div id="cb-string17" class="string"></div>
+                          </div>
+                       </div>
+                 </div>
+
+                 <!-- Board Caption -->
+                 <div class="board-caption anim-on-scroll anim-fade-in-up">
+                    <p>“This board connects the dots between environmental neglect, emotional abandonment, early signs of psychological distress, and the tragic turning points that may have contributed to his actions."</p>
+                    <hr class="caption-divider">
+                 </div>
+
+                 <!-- Page Navigation is inside content-wrapper -->
+                <div class="page-navigation anim-on-scroll anim-fade-in">
+                    <button class="page-nav-button prev" data-target="page-overview">Prev: Overview</button>
+                    <button class="page-nav-button next" data-target="page-prenatal">Next: Evidence</button> <!-- UPDATED Label -->
+                </div>
+                 <div class="page-number">Page 2 of 6</div> <!-- UPDATED Page Number -->
+            </section> <!-- End Content Wrapper -->
+        </main>
+    </div>
+
+    <!-- Page 3: Prenatal Development (Previously page-analysis) -->
+    <div id="page-prenatal" class="page-section"> <!-- UPDATED ID -->
+        <header class="page-header">
+             <h1>Echoes of Darkness - Case File: <strong>JD1978001</strong></h1>
+        </header>
+         <section class="content-wrapper"> <!-- Uses default wrapper size -->
+            <h2 class="anim-on-scroll anim-fade-in-up">Stages of Development (Evidence)</h2>
+            <h3 class="anim-on-scroll anim-fade-in-up">Prenatal Development </h3>
+            <p class="anim-on-scroll anim-fade-in-up">Joyce, the mother of Jeffery, suffered from maternal stress, severe seizures, and emotional fits during pregnancy, which would end when a doctor injected her barbiturates and morphine. In addition, she consumed 26 pills a day, which included equinal for anxiety, sleeping pills, laxatives, Valium, morphine, and sometimes injections of barbiturates. She was addicted to alcohol (Higgs, 2012). Each of these drugs has a different impact on the mother as well as neurodevelopment and behavioural consequences for fetal development.  </p>
+            <p class="anim-on-scroll anim-fade-in-up">Jeffery reported early signs of anxiety, emotional detachment and later developed substance dependence. One potential contributing factor to these issues may be prenatal exposure to substances. Research suggests that prenatal exposure to alcohol, barbiturates, and morphine (opioids) disrupts neurodevelopment. Thompson et al. (2009) and Etemadi-Aleagha & Akhgari (2022) found that Alcohol exposure reduces brain volume and cortical thickness, impairing executive function and emotional regulation, while opioids like morphine alter hypothalamic-pituitary-adrenal (HPA) axis activity, increasing vulnerability to anxiety and depression. Studies also indicate that there is a greater susceptibility to substance use disorders in the later life of children whose parents abuse substances (Ross et al., 2015), a pattern evident in Jeffery’s life later. </p>
+            <p class="anim-on-scroll anim-fade-in-up">Joyce also claimed to have maternal stress (Higgs, 2012). Prenatal stress is increasingly recognized as a significant factor impacting an individual's life from the beginning. According to studies, it increases the risk of behavioural and cognitive problems such as depression, anxiety, and conduct disorder (Lautarescu et al., 2019), which is also referred to as the Fetal programming hypothesis (Entringer et al., 2010). Studies indicate that prenatal exposure to stress has connections to the emergence of specific traits such as heightened shyness and introversion (Gutteling et al., 2005), also increasing the likelihood of developing psychotic symptoms later in life (Lipner et al., 2019). Jeffery’s early behaviours, like social withdrawal, emotional detachment, lack of empathy, fascination with dead animals, and substance dependence, align with signs of psychopathy and antisocial traits. </p>
+            <h5 class="anim-on-scroll anim-fade-in-up">Role of father : </h5>
+            <p class="anim-on-scroll anim-fade-in-up">Lionel Dahmer, in his book A Father’s Story, relates that their marriage struggled due to Joyce’s mental health issues and claims that he was unavailable most of the time and unable to keep up with her (Dahmer, 1994), which had a significant impact on their family dynamics. Lionel’s focus on his academics and profession left Joyce to manage her mental health struggles alone during pregnancy, which contributed to an increase in her maternal stress, anxiety, higher level of depressive symptoms, and lower psychological well-being.  </p>
+            <p class="anim-on-scroll anim-fade-in-up">Jeffrey Dahmer’s prenatal development highlights the vital role of both parents in shaping a child's early environment. Maternal stress, exposure to substances, and paternal absence likely disrupted his neurodevelopment, increasing his vulnerability to emotional detachment and antisocial traits. Additionally, genetic predisposition may also have further impacted his behavioural traits and psychological development. </p>
+            <div class="page-navigation anim-on-scroll anim-fade-in">
+                <button class="page-nav-button prev" data-target="page-visuals">Prev: Visuals</button>
+                <button class="page-nav-button next" data-target="page-postnatal">Next: Evidence</button> <!-- UPDATED Label -->
+            </div>
+             <div class="page-number">Page 3 of 6</div> <!-- UPDATED Page Number -->
+        </section>
+    </div>
+
+    <!-- Page 4: Postnatal Development (NEW PAGE) -->
+    <div id="page-postnatal" class="page-section"> <!-- NEW ID -->
+        <header class="page-header">
+             <h1>Echoes of Darkness - Case File: <strong>JD1978001</strong></h1>
+        </header>
+         <section class="content-wrapper"> <!-- Uses default wrapper size -->
+            <h2 class="anim-on-scroll anim-fade-in-up">Stages of Development (Evidence)</h2> <!-- NEW Title -->
+            <h3 class="anim-on-scroll anim-fade-in-up">Postnatal Development </h3>
+            <h4 class="anim-on-scroll anim-fade-in-up"><strong> Infancy (1960-1961) and Toddlerhood (1961-1963)</strong></h4>
+            <p class="anim-on-scroll anim-fade-in-up">Jeffrey Dahmer’s infancy and toddlerhood were shaped by a combination of affection, emotional neglect, and a lack of secure attachment. Joyce’s postpartum depression and hypochondria led to inconsistent caregiving, potentially contributing to an insecure attachment style (Bowlby, 1969). Research indicates that maternal postpartum depression impairs emotional attunment, increasing the risk of emotional withdrawal and attachment difficulties (Murray et al., 2011). Jeffrey showed early signs of detachment, including a lack of facial expressions and difficulty forming bonds (Lyons-Ruth & Jacobvitz, 2016). These traits align with patterns seen in children experiencing insecure attachment due to emotional neglect (Bowlby, 1969). </p>
+            <h4 class="anim-on-scroll anim-fade-in-up"><strong>Early Childhood (1963-1966)</strong></h4>
+            <h5 class="anim-on-scroll anim-fade-in-up">Hernia surgery and emotional impact : </h5>
+            <p class="anim-on-scroll anim-fade-in-up">At the age of four, Jeffery underwent a hernia operation. Lionel Dahmer reported it as a turning point in his behaviour, as he exhibited increased withdrawal and emotional detachment (Dahmer, 1994).  Studies suggest that surgeries in childhood often led to heightened anxiety or dissociation due to the trauma of medical procedures (Turgoose et al., 2021).  </p>
+            <h5 class="anim-on-scroll anim-fade-in-up">Birth of younger sibling :</h5>
+            <p class="anim-on-scroll anim-fade-in-up">The birth of Jeffrey's younger brother, David Dahmer, in December 1966 further increased his feelings of neglect. Research indicates that the arrival of a sibling can trigger rivalry and attention-seeking behaviours in older children (Hickey, 2016). In Jeffery’s case, there was the absence of rivalry, but a deep sense of displacement and isolation developed during this period as the attention moved toward David, which possibly marked the beginning of his difficulty in forming meaningful connections later in life (Suffolk News-Herald, 2023).  </p>
+            <h5 class="anim-on-scroll anim-fade-in-up">Parental Conflicts : </h5>
+            <p class="anim-on-scroll anim-fade-in-up">Jeffery’s parents frequently engaged in verbal and physical disputes during his childhood, which created a chaotic and unstable environment. Sometimes, during arguments, Joyce would grab a knife and wield it at Lionel. She also tries multiple suicide attempts once Jeffery calls the ambulance. All these incidents made the home environment fearful and unpredictable for Jeffery. Research suggests that witnessing parental aggression can desensitize children to violence, making it seem normalized. This desensitization may explain Jeffrey’s development lack of empathy (Higgs, 2012).</p>
+            <h4 class="anim-on-scroll anim-fade-in-up"><strong>Middle Childhood (1966–1972)</strong></h4>
+            <h5 class="anim-on-scroll anim-fade-in-up">Amateur taxidermy :</h5>
+            <p class="anim-on-scroll anim-fade-in-up">He started developing an interest in amateur taxidermy, the practice of preserving and dissecting dead animals without professional training/expertise.  He went on search for road-killed animals along with his father and later dissected them to learn their anatomy. His father also taught him about lobotomy, which he later tried to perform on his victims to keep them alive which he called as "zombie-like state".  He started collecting the carcasses in the woods behind his home. When his parents began to fight, he felt alone and would escape by himself out into the woods to find comfort in the pile of dead carcasses he had collected.  </p>
+            <p class= "anim-on-scroll anim-fade-in-up">Research links childhood animal cruelty to later violent and homicidal behaviour. One of the most well-known frameworks is the Macdonald Triad, proposed by psychiatrist J.M. Macdonald (1963), which suggests that animal cruelty in childhood is a common early indicator of later violent tendencies. Subsequent research has found strong links between childhood aggression toward animals and psychopathy, antisocial behaviour, and serial homicide (Wright & Hensley, 2003). Dahmer’s lack of emotional connection to his parents, combined with early animal cruelty, suggests early-onset conduct disorder, a key risk factor for violent psychopathy (Frick & White, 2008).</p>
+            <h5 class="anim-on-scroll anim-fade-in-up">Doing a Dahmer :</h5>
+            <p class="anim-on-scroll anim-fade-in-up">Feeling abandoned by not only his parents but also his classmates, he tried to seek attention from those around him by doing what his classmates called " doing a Dahmer” (Novak, 2018), which was to imitate animal noises and pretend to have seizures. Unlike his family and classmates, the dead carcasses gave him a feeling of comfort, fulfilment, pleasure, and emotional release, the same feelings that he had when he ate the flesh of his victims (Inside Edition, 2018).</p>
+            <h4 class="anim-on-scroll anim-fade-in-up"><strong>Adolescence (1972–1978)</strong></h4>
+            <p class="anim-on-scroll anim-fade-in-up">Jeffery’s grades fluctuated from A to F, but his teachers knew him to be intelligent (Davis, 1995; King, 2004; Masters, 1993; Schwartz, 1992) despite his non-involvement in academics. His adolescence was marked by substance abuse, family instability, and unresolved sexual struggle. His alcohol addiction began at the age of 13 (Mendoza, 2022). His sexual fantasies of control, power, and complete dominance grew at this stage.  </p>
+            <h5 class="anim-on-scroll anim-fade-in-up">Collecting road kills : </h5>
+            <p class="anim-on-scroll anim-fade-in-up">Between the ages of 12 and 14, Jeffrey rode around the neighbourhood on his bicycle, collecting roadkill in plastic bags (Dahmer, 1994; Keppel & Birnes, 1993; Masters, 1993). His father taught him about bone preservation (e.g., using acid to dissolve connective tissue), which later provided him technical skills to apply on human victims (Janos, 2022).  His early fascination with dissection likely contributed to the development of Splanchnophilia, a condition where someone is sexually aroused by internal organs. This was evident in his necrophilic acts and cannibalism, where he preserved victims’ organs and consumed body parts to feel a “permanent connection” (Julie, 2023). This is also associated with antisocial personality disorder (Julie, 2023). </p>
+            <h5 class="anim-on-scroll anim-fade-in-up">Substance abuse : </h5>
+            <p class="anim-on-scroll anim-fade-in-up">Alcoholism in adolescence can significantly impair impulse control and moral reasoning, with a long-term impact on behaviour and decision-making. Research suggests that drinking during adolescence disrupts brain development in regions responsible for self-regulation, such as the prefrontal cortex, leading to a lack of impulse control (Davis et al., 2017).  Jeffery committed most of his murders under the influence of alcohol (Dahmer, 1994). </p>
+            <h5 class="anim-on-scroll anim-fade-in-up">Divorce of parents and Isolation :  </h5>
+            <p class="anim-on-scroll anim-fade-in-up">In 1978, his parents got divorced, granting custody of his younger brother David to his mother, Joyce. She abruptly left Jeffery at home alone, taking David with her. His father was unaware of it and was staying at a motel with his new wife, Shari. Jeffery never tried to contact his mother after she left, and he started feeling depressed, lonely, confused, and bored. Research suggests that, after parental divorce, adolescents often lose support systems for moral guidance, exacerbating isolation or aggression (Zeratsion et al., 2014). </p>
+            <h5 class="anim-on-scroll anim-fade-in-up">Jeffery’s sexual identity :   </h5>
+            <p class="anim-on-scroll anim-fade-in-up">Erik Erikson’s psychosocial theory (1950) suggests that adolescence is a critical period for identity formation. This stage, Identity vs. Role Confusion, involves questioning authority, exploring ideologies, and forming a stable sense of self. For Jeffrey, this stage was marked by profound isolation and an emerging realization of his attraction to men, and emotional neglect from his parents prevented him from solving the crisis at this stage. He experienced profound confusion, which contributed to his instability in forming healthy social connections and his need for control over others (Lumen Learning, 2020; Healthline, 2025), he later tried to seek control over his victims through violence.  </p>
+            <h5 class="anim-on-scroll anim-fade-in-up">The hitchhiker :  </h5>
+            <p class="anim-on-scroll anim-fade-in-up">Later, in 1978, he was attracted to a hitchhiker, and he invited him to his home. When the man refused to stay with him, Jeffery, in a desperate attempt to keep him there, unintentionally killed him. After the murder, he engaged in necrophilic acts with the corpse. Jeffrey claimed that he paced around the house before he undressed Hicks’s body and masturbated over the corpse (Davis, 1995; Masters, 1993; Ressler & Shachtman, 1997). After that, he started developing perverse sexual desires and morbid interests, including an increased interest in splanchnophilia and necrophilia. </p>
+            <h4 class="anim-on-scroll anim-fade-in-up"><strong>Early Adulthood (1978–1991) </strong></h4>
+            <h5 class="anim-on-scroll anim-fade-in-up">College and army : </h5>
+            <p class="anim-on-scroll anim-fade-in-up">Lionel and Shari convinced Jeffery to join Ohio State University in Columbus. College started well, but he dropped out at the end of the first quarter, earning a cumulative GPA of 0.45 (Dahmer, 1994). Later, Jeffery was asked by his father to join the army, where he was trained as a medical specialist for six weeks. His off-duty drinking caused him to be deemed unsuitable for military service, and he was discharged in 1981. The six-week exposure to be a medic was the only study he sustained. The course provided him in-depth knowledge about the human body, which he used for his murders. </p>
+            <p class="anim-on-scroll anim-fade-in-up">After coming back from the army, he joined a medical service, but could not survive there either, he was sent to move in with his grandmother, where he again started committing murders. After a brief time, he moved to Oxford apartments, where he committed more murders and was arrested in 1991, when a victim was successfully able to escape from his apartment and inform police. </p>
+            <h4 class="anim-on-scroll anim-fade-in-up"><strong>Adulthood (1991–1994)</strong></h4>
+            <p class="anim-on-scroll anim-fade-in-up">After his arrest, Detective Patrick Kennedy questioned Jeffery. He admitted to having murdered 17 men. He offered 50 dollars to young, attractive men to come to his apartment and click pictures. He used to spike their drinks to make the victim unconscious so that they didn’t feel pain and killed them. On some of his victims, he tried performing lobotomy to keep them alive, but it failed miserably. He confessed that the feeling of abandonment grew so much that he started eating some of his victims' flesh and drinking their blood as it made him feel that they were with him. he said he just wanted them to stay, but they always left so he had no other way (Berlinger, 2022). He was obsessed with controlling others and the thought and fear of someone living made him commit the crimes. </p>
+            <p class="anim-on-scroll anim-fade-in-up">This behaviour may align with theories of attachment, such as Bowlby’s attachment theory (1969), which suggests that disruptions in early attachment can lead to difficulties in forming healthy emotional connections. Jeffery's early emotional neglect and feelings of abandonment likely contributed to his distorted sense of intimacy, manifesting in necrophilic and cannibalistic acts to control and keep the victims he was unable to connect with in life. Jeffery, in his interviews, used the word ‘control’ a lot; for example, in an interview with Stone Philips, he mentions that he wanted to control people and wanted them to stay with him (Jack Hamilton, 2021). This reveals his deep internal feeling of being abandoned.  </p>
+            <p class="anim-on-scroll anim-fade-in-up">Dahmer’s psychological profile shows traits of psychopathy, schizotypal personality disorder, and borderline personality disorder (BPD). While some experts suggested that he did exhibit psychopathic tendencies, such as manipulativeness and lack of empathy, others argue that he did not fully meet the criteria of psychopathy (Higgs, 2012). However, Dahmer’s emotional instability and intense fear of abandonment align more closely with BPD. His necrophilic and cannibalistic acts were extreme responses to feelings of rejection, driven by a desperate need for control and companionship (Flow Psychology, 2023).  </p>
+            <p class="anim-on-scroll anim-fade-in-up">Additionally, his schizotypal traits, such as social withdrawal and unconventional beliefs, manifested in behaviours like preserving body parts and attempting lobotomies on victims to create submissive companions (Suffolk News-Herald, 2023). These disorders were compounded by childhood neglect, emotional abuse, and unresolved identity struggles, which led to his criminal actions (Higgs, 2012). </p>
+            <p class="anim-on-scroll anim-fade-in-up">After the death of Jeffery in 1994, his brain was preserved at the  Fresno State University in California for scientific study. Joyce advocated for neurological analysis, believing there might be something biologically wrong that contributed to his behaviour. However, his father, Lionel, wanted to let go of his son’s actions and pleaded to cremate his son’s brain. The court ultimately agreed to Lionel’s plea and ordered the brain to be cremated (DeGrushe & DeGrushe, 2022), which led to a possible mystery of whether there was something neurologically wrong with Jeffery Dahmer. The world may never know.  </p>
+            <hr class="section-divider anim-on-scroll anim-fade-in">
+            <div class="page-navigation anim-on-scroll anim-fade-in">
+                <button class="page-nav-button prev" data-target="page-prenatal">Prev: Evidence</button> <!-- UPDATED Label -->
+                <button class="page-nav-button next" data-target="page-conclusions">Next: Conclusion</button> <!-- UPDATED Target -->
+            </div>
+             <div class="page-number">Page 4 of 6</div> <!-- UPDATED Page Number -->
+        </section>
+    </div>
+
+    <!-- Page 5: Conclusions -->
+    <div id="page-conclusions" class="page-section"> <!-- UPDATED ID (If not already this) -->
+         <header class="page-header">
+             <h1>Echoes of Darkness - Case File: <strong>JD1978001</strong></h1>
+        </header>
+
+        <section class="content-wrapper"> <!-- Uses default wrapper size -->
+            <h2 class="anim-on-scroll anim-fade-in-up">Conclusion</h2>
+            <p class="anim-on-scroll anim-fade-in-up">The case of Jeffery Dahmer provides a chilling and profound insight into the psychological, environmental, and societal factors that shape an individual’s behaviour and actions. His transformation from a quiet, lonely child into one of the most notorious serial killers in history can be attributed to all these factors, which occurred during his critical developmental stages. </p>
+            <p class="anim-on-scroll anim-fade-in-up">The tragic life and crimes of Jeffery serve as a haunting example of how early developmental disruptions, when left unaddressed, can have a profound impact on an individual’s development. There was a constant pattern of trauma and emotional neglect from prenatal exposure to substance abuse and maternal stress to insecure attachment, chaotic family environment, and emotional neglect. </p>
+            <p class="anim-on-scroll anim-fade-in-up">As he entered middle childhood, his obsession with animal carcasses, lack of interest in peers, and emotional withdrawal increased, along with isolation and dark fantasies, which hint at antisocial behaviour. In adolescence, his unresolved conflicts, such as struggling with his sexual identity and receiving little guidance, caused his fantasies to grow further. </p>
+            <p class="anim-on-scroll anim-fade-in-up">The divorce of his parents, followed by being abandoned alone at home, marked a breaking point. Isolated and unsupported, Jeffery committed his first murder, which was a desperate and impulsive act. His guilt was overridden by his urge to control and satisfy his repressed fantasies. In early adulthood, when he was trained as a medic, instead of saving lives, he used the knowledge to dissect and destroy his victims. This can also be seen as learning theory, where exposure to certain environments and experiences, when combined with internal drives, can reinforce maladaptive behaviour. His increasing alcohol use, emotional disconnection, and obsession with anatomy and death went unchecked until his arrest in 1991.</p>
+            <p class="anim-on-scroll anim-fade-in-up">What makes the case even more interesting is that Jeffrey himself openly spoke about his crime in interviews, not because he loved talking about it, but because he wanted people to study him and understand why he did what he did. His feelings of guilt and remorse can be seen in his interviews, yet when asked if he would still commit those crimes if he was again lead on the streets, he replies, “Certainly, yes”- suggesting a complete loss of control over compulsions. This deepens the psychological complexity of his character. </p>
+            <p class="anim-on-scroll anim-fade-in-up">Ultimately, this case serves as a crucial reminder of the importance of early detection, early mental health interventions, and the role of caregivers and the environment in recognizing and addressing the emotional and psychological needs of children. </p>
+            <ul class="bulleted-list anim-on-scroll anim-fade-in-up">
+                <!-- This list was empty, leaving it as is -->
+            </ul>
+            <hr class="section-divider anim-on-scroll anim-fade-in">
+            <h4 class="anim-on-scroll anim-fade-in-up"><center>The case file is hereby concluded, but the questions it raises remain.</center></h4>
+
+            <hr class="section-divider anim-on-scroll anim-fade-in">
+            <div class="page-navigation anim-on-scroll anim-fade-in">
+                <button class="page-nav-button prev" data-target="page-postnatal">Prev: Evidence </button> <!-- UPDATED Label -->
+                <button class="page-nav-button next" data-target="page-references">Next: References </button>
+            </div>
+             <div class="page-number">Page 5 of 6</div>
+        </section>
+    </div>
+
+    <!-- Page 6: References -->
+    <div id="page-references" class="page-section"> <!-- UPDATED ID (If not already this) -->
+         <header class="page-header">
+            <h1>Echoes of Darkness - Case File: <strong>JD1978001</strong></h1>
+        </header>
+        <section class="content-wrapper"> <!-- Uses default wrapper size -->
+            <h2 class="anim-on-scroll anim-fade-in-up">References & Sources</h2>
+            <ul class="references-list anim-on-scroll anim-fade-in-up">
+                <li>Berlinger, J. (Director). (2022). Conversations with a killer: The Jeffrey Dahmer tapes [Docuseries]. Netflix.</li>
+                <li>Bowlby, J., 1969: Attachment theory framework</li>
+                <li>Coussons-Read, M. E. (2013). Effects of prenatal stress on pregnancy and human development: mechanisms and pathways. Obstetric Medicine, 6(2), 52–57.
+                    <a href="https://doi.org/10.1177/1753495x12473751" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1177/1753495x12473751                    </a>
+                </li>
+                <li>Dahmer, L. (1994). A father’s story.
+                    <a href="http://ci.nii.ac.jp/ncid/BA24005035" target="_blank" rel="noopener noreferrer">
+                        http://ci.nii.ac.jp/ncid/BA24005035 </a>
+                </li>
+                <li>DeGrushe, A., & DeGrushe, A. (2022, September 28). Jeffrey Dahmer’s brain autopsy: Why it Never happened. Distractify.
+                    <a href="https://www.distractify.com/p/jeffrey-dahmer-brain-autopsy" target="_blank" rel="noopener noreferrer">
+                        https://www.distractify.com/p/jeffrey-dahmer-brain-autopsy       </a>
+                </li>
+                <li>Davis, D. B. (1995). The Jeffrey Dahmer story: An American nightmare. St. Martin's Press.</li>
+                <li>Davis, E. P., Head, K., Buss, C., & Sandman, C. A. (2016). Prenatal maternal cortisol concentrations predict neurodevelopment in middle childhood. Psychoneuroendocrinology, 75, 56–63.
+                    <a href="https://doi.org/10.1016/j.psyneuen.2016.10.005" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1016/j.psyneuen.2016.10.005 </a>
+                </li>
+                <li>Davis, J. P., Dumas, T. M., Berey, B. L., Merrin, G. J., Cimpian, J. R., & Roberts, B. W. (2017b). Effect of Victimization on Impulse Control and Binge Drinking among Serious Juvenile Offenders from Adolescence to Young Adulthood. Journal of Youth and Adolescence, 46(7), 1515–1532.
+                    <a href="https://doi.org/10.1007/s10964-017-0676-6" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1007/s10964-017-0676-6 </a>
+                </li>
+                <li>Erikson, E. H. (1950). Childhood and Society. Norton.</li>
+                <li> Etemadi-Aleagha, A., & Akhgari, M. (2022). Psychotropic drug abuse in pregnancy and its impact on child neurodevelopment: A review. World Journal of Clinical Pediatrics, 11(1), 1–13.
+                    <a href="https://doi.org/10.5409/wjcp.v11.i1.1" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.5409/wjcp.v11.i1.1  </a>
+                </li>
+                <li> Entringer, S., Buss, C., Shirtcliff, E. A., Kraemer, H. C., & Wadhwa, P. D. (2010). Attenuation of maternal psychophysiological stress responses and the cortisol awakening response over the course of human pregnancy. Stress, 13(3), 258–268.
+                    <a href="https://doi.org/10.3109/10253891003648570" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.3109/10253891003648570 </a>
+                </li>
+                <li> Flow Psychology. (2023). Jeffrey Dahmer psychological analysis: Mental health profile of a serial killer. Retrieved from
+                    <a href="https://flowpsychology.com/jeffrey-dahmer-psychological-analysis/" target="_blank" rel="noopener noreferrer">
+                        https://flowpsychology.com/jeffrey-dahmer-psychological-analysis/ </a>
+                </li>
+                <li>Freud, S. (1905). Three Essays on the Theory of Sexuality. Basic Books.</li>
+                <li> Frick, P. J., & White, S. F. (2008). Research review: The importance of callous-unemotional traits for developmental models of aggressive and antisocial behavior. Journal of Child Psychology and Psychiatry, 49(4), 359–375.
+                    <a href="https://doi.org/10.1111/j.1469-7610.2007.01862.x" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1111/j.1469-7610.2007.01862.x  </a>
+                </li>
+                <li> Gutteling, B. M., De Weerth, C., Willemsen-Swinkels, S. H. N., Huizink, A. C., Mulder, E. J. H., Visser, G. H. A., & Buitelaar, J. K. (2005). The effects of prenatal stress on temperament and problem behavior of 27-month-old toddlers. European Child & Adolescent Psychiatry, 14(1), 41–51.
+                    <a href="https://doi.org/10.1007/s00787-005-0435-1" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1007/s00787-005-0435-1  </a>
+                </li>
+                <li> Higgs, T. (2012). Jeffrey Dahmer: Psychopathy and neglect (Undergraduate thesis). Regis University.
+                    <a href=" https://epublications.regis.edu/cgi/viewcontent.cgi?article=1240&context=theses" target="_blank" rel="noopener noreferrer">
+                        https://epublications.regis.edu/cgi/viewcontent.cgi?article=1240&context=theses </a>
+                </li>
+                <li>Hickey, E. W. (2016). Serial murderers and their victims (7th ed.). Cengage Learning.</li>
+                <li> Inside Edition. (2018, November 27). Inside the Mind of Jeffrey Dahmer: Serial killer’s chilling jailhouse interview [Video]. YouTube.
+                    <a href=" https://www.youtube.com/watch?v=iWjYsxaBjBI" target="_blank" rel="noopener noreferrer">
+                        https://www.youtube.com/watch?v=iWjYsxaBjBI </a>
+                </li>
+                <li> Jack Hamilton. (2021, November 7). Jeffrey Dahmer interview with Stone Philips [Video]. YouTube.
+                    <a href="https://www.youtube.com/watch?v=6tSxuyM93Js" target="_blank" rel="noopener noreferrer">
+                        https://www.youtube.com/watch?v=6tSxuyM93Js  </a>
+                </li>
+                <li> Janos, A. (2022, October 4). Jeffrey Dahmer's Childhood: A Pail of Animal Bones Was His Toy Rattle. A&E.
+                    <a href="https://www.aetv.com/real-crime/jeffrey-dahmer-childhood-serial-killer-cannibal-bones" target="_blank" rel="noopener noreferrer">
+                        https://www.aetv.com/real-crime/jeffrey-dahmer-childhood-serial-killer-cannibal-bones</a>
+                </li>
+                <li> Julie. (2023, December 25). Splanchnophilia: Psychology Definition, History & Examples. Dr. Philip G. Zimbardo.
+                    <a href="https://www.zimbardo.com/splanchnophilia-psychology-definition-history-examples/" target="_blank" rel="noopener noreferrer">
+                        https://www.zimbardo.com/splanchnophilia-psychology-definition-history-examples/ </a>
+                </li>
+                <li> Lautarescu, A., Craig, M. C., & Glover, V. (2019). Prenatal stress: Effects on fetal and child brain development. International Review of Neurobiology, 17–40.
+                    <a href="https://doi.org/10.1016/bs.irn.2019.11.002" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1016/bs.irn.2019.11.002 </a>
+                </li>
+                <li> Lipner, E., Murphy, S. K., & Ellman, L. M. (2019). Prenatal maternal stress and the cascade of risk to schizophrenia spectrum disorders in offspring. Current Psychiatry Reports, 21(10).
+                    <a href="https://doi.org/10.1007/s11920-019-1085-1" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1007/s11920-019-1085-1 </a>
+                </li>
+                <li> Lumen Learning – Simple book production. (n.d.).
+                    <a href="https://courses.lumenlearning.com/lifespandevelopment/chapter/eriksons-theory-of-psychosocial-development/" target="_blank" rel="noopener noreferrer">
+                        https://courses.lumenlearning.com/lifespandevelopment/chapter/eriksons-theory-of-psychosocial-development/  </a>
+                </li>
+                <li>Lyons-Ruth, K., & Jacobvitz, D. (2010). Attachment disorganization: Genetic factors, parenting contexts, and developmental transformation from infancy to adulthood. In J. Cassidy & P. R. Shaver (Eds.), Handbook of attachment: Theory, research, and clinical applications (2nd ed., pp. 666–697). Guilford Press.</li>
+                <li>Masters, B. (1993). The shrine of Jeffrey Dahmer. Hodder & Stoughton.</li>
+                <li> Macdonald, J. M. (1963). The threat to kill. American Journal of Psychiatry, 120(2), 125–130.
+                    <a href="https://doi.org/10.1176/ajp.120.2.125" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1176/ajp.120.2.125  </a>
+                </li>
+                <li> Mendoza, J. (2022, September 22). The chilling way alcohol tied into Jeffrey Dahmer’s murders. Grunge.
+                    <a href="https://www.grunge.com/1017767/the-chilling-way-alcohol-tied-into-jeffrey-dahmers-murders/" target="_blank" rel="noopener noreferrer">
+                        https://www.grunge.com/1017767/the-chilling-way-alcohol-tied-into-jeffrey-dahmers-murders/ </a>
+                </li>
+                <li>Murray, L., Halligan, S. L., & Cooper, P. J. (2011). Effects of postnatal depression on mother–infant interactions, and child development. In W. Yule & D. M. Fergusson (Eds.), Annual Research Review: The impact of maternal depression on child development (pp. 192–200). Psychopathology Review, 20(2), 192–200.</li>
+                <li> Novak, B. (2018, May 9). 10 Surprising facts about Serial Killers. Criminal Element.
+                    <a href="https://www.criminalelement.com/10-of-the-most-surprising-serial-killer-facts-comment-sweepstakes/" target="_blank" rel="noopener noreferrer">
+                        https://www.criminalelement.com/10-of-the-most-surprising-serial-killer-facts-comment-sweepstakes/   </a>
+                </li>
+                <li>Ressler, R. K., & Shachtman, T. (1997). I have lived in the monster: A report from the minds of the serial killers. St. Martin’s Press.</li>
+                <li> Ross, E. J., Graham, D. L., Money, K. M., & Stanwood, G. D. (2014). Developmental consequences of fetal exposure to drugs: what we know and what we still must learn. Neuropsychopharmacology, 40(1), 61–87.
+                    <a href="https://doi.org/10.1038/npp.2014.147" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1038/npp.2014.147 </a>
+                </li>
+                <li>Suffolk News-Herald, 2023: The psychology behind Dahmer’s early life challenges.</li>
+                <li> Thompson, B. L., Levitt, P., & Stanwood, G. D. (2009). Prenatal exposure to drugs: effects on brain development and implications for policy and education. Nature Reviews. Neuroscience, 10(4), 303–312.
+                    <a href="https://doi.org/10.1038/nrn2598" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1038/nrn2598 </a>
+                </li>
+                <li>Turgoose et al., 2021: Effects of childhood surgeries on anxiety and emotional regulation.</li>
+                <li> Wright, J., & Hensley, C. (2003). From animal cruelty to serial murder: Applying the graduation hypothesis. International Journal of Offender Therapy and Comparative Criminology, 47(1), 71–88.
+                    <a href="https://doi.org/10.1177/0306624X02239276" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1177/0306624X02239276 </a>
+                </li>
+                <li> Zeratsion, H., Bjertness, C. B., Lien, L., Haavet, O. R., Dalsklev, M., Halvorsen, J. A., Bjertness, E., & Claussen, B. (2014). Does Parental Divorce Increase Risk Behaviors among 15/16 and 18/19 year-old Adolescents? A Study from Oslo, Norway. Clinical Practice and Epidemiology in Mental Health, 10(1), 59–66.
+                    <a href="https://doi.org/10.2174/1745017901410010059" target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.2174/1745017901410010059  </a>
+                </li>
+            </ul>
+            <div class="page-navigation anim-on-scroll anim-fade-in">
+                <button class="page-nav-button prev" data-target="page-conclusions">Prev: Conclusion</button>
+                <!-- Next button IS hidden correctly on the last page via CSS/JS -->
+                <button class="page-nav-button next hidden" data-target="none">End of File</button>
+            </div>
+             <div class="page-number">Page 6 of 6</div> <!-- UPDATED Page Number -->
+        </section>
+    </div>
+
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const coverSection = document.getElementById('cover');
+        const exploreButton = document.getElementById('explore-button');
+        const navButtons = document.querySelectorAll('.page-nav-button');
+        const allPageSections = document.querySelectorAll('.page-section');
+        const transitionDuration = 700; // Match CSS transition duration
+        const animationTriggerDelay = 150; // Delay before triggering scroll animations
+
+        let isTransitioning = false;
+        let activeSection = null;
+
+        // --- Preloader Logic ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                 document.body.classList.add('loaded');
+                  if(coverSection && !coverSection.classList.contains('hidden')) {
+                     // CSS `body.loaded #cover` handles the fade-in animation
+                 }
+                 activeSection = coverSection; // Cover is initially active
+            }, 200);
+        });
+
+        // --- Animation Control Functions ---
+        function resetAnimations(sectionElement) {
+            if (!sectionElement || sectionElement.id === 'cover') return;
+            const animatedElements = sectionElement.querySelectorAll('.start-anim');
+            animatedElements.forEach(el => {
+                el.classList.remove('start-anim');
+            });
+        }
+
+        function triggerAnimations(sectionElement) {
+            if (!sectionElement || sectionElement.id === 'cover') return;
+            setTimeout(() => {
+                const elementsToAnimate = sectionElement.querySelectorAll('.anim-on-scroll');
+                 elementsToAnimate.forEach((el) => {
+                     if (el) {
+                        el.classList.add('start-anim');
+                     }
+                 });
+            }, animationTriggerDelay);
+        }
+
+        // --- Core Section Switching Function ---
+        function showSection(targetId) {
+            if (isTransitioning) return;
+
+            const targetSection = document.getElementById(targetId);
+            let currentVisibleSection = activeSection;
+
+            if ((currentVisibleSection && currentVisibleSection.id === targetId) || !targetSection) {
+                return;
+            }
+
+            isTransitioning = true;
+            document.body.style.overflowY = 'hidden';
+
+            // --- Hiding Phase ---
+            let hideCompleted = false;
+            let hideTimeoutId = null;
+
+            if (currentVisibleSection && currentVisibleSection.classList.contains('page-section')) {
+                 resetAnimations(currentVisibleSection);
+            }
+
+            if (currentVisibleSection) {
+                if (currentVisibleSection.id === 'cover') {
+                    currentVisibleSection.classList.add('hidden');
+                } else if (currentVisibleSection.classList.contains('page-section')) {
+                    currentVisibleSection.classList.remove('active');
+                }
+
+                hideTimeoutId = setTimeout(() => {
+                     if (currentVisibleSection && currentVisibleSection.id !== 'cover' && currentVisibleSection.classList.contains('page-section')) {
+                          currentVisibleSection.style.display = 'none';
+                     }
+                    hideCompleted = true;
+                    maybeShowTarget();
+                }, transitionDuration);
+
+            } else {
+                hideCompleted = true;
+            }
+
+            // --- Showing Phase ---
+            function maybeShowTarget() {
+                 if (!hideCompleted) return;
+                 if (hideTimeoutId) clearTimeout(hideTimeoutId);
+
+                 if (targetSection) {
+                     if (targetId === 'cover') {
+                         coverSection.classList.remove('hidden');
+                         activeSection = coverSection;
+                     } else if (targetSection.classList.contains('page-section')) {
+                         targetSection.style.display = 'block';
+                         requestAnimationFrame(() => { // Ensure display:block is rendered
+                            requestAnimationFrame(() => { // Ensure previous RAF is done
+                                targetSection.classList.add('active');
+                                activeSection = targetSection;
+                                triggerAnimations(targetSection);
+                             });
+                         });
+                     }
+
+                    setTimeout(() => {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 50);
+                 }
+
+                setTimeout(() => {
+                    document.body.style.overflowY = 'auto';
+                     isTransitioning = false;
+                 }, transitionDuration + 50);
+            }
+
+            if(hideCompleted){
+                 maybeShowTarget();
+            }
+        }
+
+        // --- Event Listeners ---
+        if (exploreButton) {
+            exploreButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = exploreButton.getAttribute('data-target');
+                if (targetId) showSection(targetId);
+            });
+        }
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                 e.preventDefault();
+                const targetId = button.getAttribute('data-target');
+                if (button.classList.contains('hidden') || targetId === 'none' || !targetId) return;
+                showSection(targetId);
+            });
+        });
+
+        // Initial Nav Button Hiding
+        const firstPagePrevButton = document.querySelector('#page-overview .page-nav-button.prev');
+        if (firstPagePrevButton) firstPagePrevButton.classList.add('hidden');
+
+        const lastPageNextButton = document.querySelector('#page-references .page-nav-button.next');
+        if (lastPageNextButton) lastPageNextButton.classList.add('hidden');
+
+    }); // End DOMContentLoaded
+</script>
+
+</body>
+</html>

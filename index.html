@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prachi Joshi | Psychology Portfolio</title>
+  <meta name="description" content="Portfolio of Prachi Joshi, a psychology student and aspiring researcher exploring human behavior and cognition.">
+  <meta name="author" content="Prachi Joshi">
+
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary-green': '#5A7E64',
+            'secondary-mauve': '#9B7095',
+            'bg-light': '#f5f0f6',
+            'bg-dark': '#1a202c', 
+            'text-dark': '#2d3748',
+            'text-light': '#e2e8f0',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      cursor: none;
+      overflow-x: hidden;
+      transition: background 0.5s, color 0.5s;
+    }
+    h1,h2,h3 { font-family: 'Lora', serif; }
+
+    /* Hero gradient backdrop */
+    #hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 20% 30%, #9B7095, transparent 40%),
+                  radial-gradient(circle at 80% 70%, #5A7E64, transparent 40%);
+      filter: blur(120px);
+      animation: pulse 10s infinite alternate ease-in-out;
+    }
+    .dark #hero-bg {
+        filter: blur(150px);
+        opacity: 0.7;
+    }
+    @keyframes pulse { from{transform:scale(1);opacity:.6} to{transform:scale(1.1);opacity:.8} }
+
+    /* --- CURSOR REVERTED TO SIMPLE RING --- */
+    .cursor {
+      position: fixed;
+      width: 30px; height: 30px;
+      border: 2px solid #5A7E64;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      transition: all 0.15s ease-out;
+    }
+    .dark .cursor { border-color: #9B7095; }
+    .cursor-grow {
+        transform: translate(-50%, -50%) scale(1.5);
+        background-color: #5A7E64;
+        opacity: 0.5;
+    }
+    .dark .cursor-grow { background-color: #9B7095; }
+
+    /* --- PROJECT CARD ANIMATION REVERTED --- */
+    .project-card .details {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .project-card:hover .details {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .project-card img {
+        transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .project-card:hover img {
+        transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="antialiased relative bg-bg-light text-text-dark dark:bg-bg-dark dark:text-text-light">
+
+  <div id="hero-bg"></div>
+  <div class="cursor" id="cursor"></div>
+
+  <header class="fixed top-0 w-full z-50 bg-bg-light/80 dark:bg-bg-dark/80 backdrop-blur-md">
+    <div class="container mx-auto flex justify-between items-center px-6 py-4 border-b border-slate-900/10 dark:border-slate-300/10">
+      <h1 class="text-xl font-bold">Prachi Joshi</h1>
+      <div class="flex items-center gap-6">
+        <nav class="hidden md:flex gap-6 font-semibold text-slate-700 dark:text-slate-300">
+          <a href="#about" class="hover:text-primary-green transition-colors">About</a>
+          <a href="#projects" class="hover:text-secondary-mauve transition-colors">Projects</a>
+          <a href="#contact" class="hover:text-primary-green transition-colors">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200/60 dark:hover:bg-slate-700/60 transition-colors">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="min-h-screen flex items-center justify-center px-6 pt-32 pb-16">
+      <div class="grid lg:grid-cols-5 gap-12 items-center">
+        <div class="lg:col-span-2 flex justify-center">
+          <img src="IMG_20241228_205740_1.jpg" alt="Prachi Joshi" class="w-64 h-64 rounded-full object-cover shadow-2xl ring-8 ring-white/50 dark:ring-slate-800/50">
+        </div>
+        <div class="lg:col-span-3 text-center lg:text-left">
+          <h2 class="text-5xl font-bold mb-4">Prachi Joshi</h2>
+          <p class="text-xl text-primary-green dark:text-secondary-mauve font-semibold mb-6">Psychology Student</p>
+          <p class="max-w-xl text-slate-600 dark:text-slate-400 leading-relaxed">
+            Brains, behavior, and creativity — that’s where my journey begins. I’m Prachi Joshi, a psychology student with a deep interest in understanding how people think, feel, and grow. This portfolio brings together my academic work, research, and creative projects — a space where psychology meets innovation.          </p>
+          <div class="mt-8 flex items-center justify-center lg:justify-start">
+            <a href="#projects" class="bg-gradient-to-r from-primary-green to-secondary-mauve text-white font-bold px-8 py-3 rounded-full hover:opacity-90 transform hover:scale-105 transition-all text-center">
+              Explore My Work
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-24">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold mb-4">Projects</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <div class="project-card group h-96 flex flex-col justify-end relative rounded-xl shadow-lg overflow-hidden text-white">
+            <img src="https://upload.wikimedia.org/wikipedia/en/d/db/Helmut_Kentler.jpg" alt="Helmut Kentler" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+            <div class="relative p-6">
+              <h3 class="text-2xl font-bold mb-2">The Kentler Project</h3>
+              <div class="details">
+                <p class="text-sm mb-4 text-slate-300">A critical review of Helmut Kentler’s controversial experiment and its psychological consequences.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="text-xs font-semibold bg-white/20 px-2 py-1 rounded-full">Case Study</span>
+                </div>
+                <a href="KentlerProject.html" target="_blank" class="font-semibold inline-flex items-center gap-1 group/link">
+                  View Project <span class="transition-transform group-hover/link:translate-x-1">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card group h-96 flex flex-col justify-end relative rounded-xl shadow-lg overflow-hidden text-white">
+            <img src="https://m.media-amazon.com/images/M/MV5BMzQ5MTBkN2MtY2VjMi00NTAxLWE2ZDUtOTM3NWEzNmU1MDdiXkEyXkFqcGc@._V1_.jpg" alt="Poster for Dahmer series" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+            <div class="relative p-6">
+              <h3 class="text-2xl font-bold mb-2">Jeffrey Dahmer Case Study</h3>
+              <div class="details">
+                <p class="text-sm mb-4 text-slate-300">A lifespan developmental analysis exploring psychological and social influences on his behavior.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="text-xs font-semibold bg-white/20 px-2 py-1 rounded-full">Lifespan Analysis</span>
+                  <span class="text-xs font-semibold bg-white/20 px-2 py-1 rounded-full">Research</span>
+                </div>
+                <a href="Dahmer.html" target="_blank" class="font-semibold inline-flex items-center gap-1 group/link">
+                  View Project <span class="transition-transform group-hover/link:translate-x-1">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card group h-96 flex flex-col justify-end relative rounded-xl shadow-lg overflow-hidden text-white">
+            <img src="https://ychef.files.bbci.co.uk/1280x720/p0351n65.jpg" alt="Image of a 'feral child' from a documentary" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+            <div class="relative p-6">
+              <h3 class="text-2xl font-bold mb-2">Feral Children</h3>
+              <div class="details">
+                <p class="text-sm mb-4 text-slate-300">An in-depth study of children raised in isolation, analyzing their cognitive and emotional development.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="text-xs font-semibold bg-white/20 px-2 py-1 rounded-full">Developmental psychology</span>
+                  <span class="text-xs font-semibold bg-white/20 px-2 py-1 rounded-full">Research Paper</span>
+                </div>
+                <a href="Prachi_Joshi_Assignment_1_Feral_children.docx" target="_blank" class="font-semibold inline-flex items-center gap-1 group/link">
+                  Open Research <span class="transition-transform group-hover/link:translate-x-1">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-slate-50 dark:bg-slate-900/50">
+      <div class="container mx-auto text-center px-6">
+        <h2 class="text-4xl font-bold mb-4">Get In Touch</h2>
+        <p class="mb-8 text-slate-600 dark:text-slate-400 max-w-xl mx-auto">Always open to collaborations, research discussions, and awareness initiatives.</p>
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-8 text-lg">
+          <a href="mailto:prachijanakjoshi125@gmail.com" class="font-semibold text-primary-green dark:text-secondary-mauve hover:opacity-80 transition-opacity flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            Email Me
+          </a>
+          <a href="https://www.linkedin.com/in/prachi-joshi-0a7010303" target="_blank" class="font-semibold text-primary-green dark:text-secondary-mauve hover:opacity-80 transition-opacity flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="py-6 text-center text-sm text-slate-500 dark:text-slate-400 border-t border-slate-900/10 dark:border-slate-300/10">
+    © </span> Prachi Joshi
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+    toggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      toggle.textContent = htmlEl.classList.contains('dark') ? "☀️" : "🌙";
+    });
+
+    const cursor = document.getElementById('cursor');
+    const interactiveElements = document.querySelectorAll('a, button');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    interactiveElements.forEach(el => {
+        el.addEventListener('mouseover', () => cursor.classList.add('cursor-grow'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-grow'));
+    });
+
+    // GSAP Animations
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from("#about div", { opacity: 0, y: 30, duration: 0.8, stagger: 0.2, ease: "power3.out" });
+    gsap.utils.toArray("#projects, #contact").forEach(sec => {
+      gsap.from(sec.children, {
+        opacity: 0, y: 50, duration: 1, stagger: 0.1,
+        scrollTrigger: { trigger: sec, start: "top 85%", toggleActions: "play none none none" }
+      });
+    });
+
+    // DYNAMIC COPYRIGHT YEAR
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

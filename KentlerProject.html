@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Impact of Kentler's Project on Neglected Children</title>
+  <style>
+   :root {
+    --primary-color: #07294a;
+    --secondary-color: #5781a3;
+    --accent-color: #e67e22;
+    --background-color: #f9f9f9;
+    --text-color: #333333;
+    --light-gray: #f1f3f6;
+    --border-color: #e0e0e0;
+    --quote-bg: #f7f9fc;
+    --highlight-box-bg: #edf4f9;
+    --nav-bg: #ffffff;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    padding: 0;
+    margin: 0;
+  }
+  
+  header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1.5rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .site-title {
+    text-align: center;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .article-header {
+    margin: 2.5rem 0;
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+  }
+  
+  .article-meta {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+  }
+  
+  .article-meta .name { 
+    margin-right: 1rem;
+  }
+  
+  .article-meta .date {
+    margin-right: 1rem;
+  }
+  
+  .article-meta .category {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+  }
+  
+  .lead-paragraph {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+  
+  .article-content {
+    margin-bottom: 3rem;
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    font-size: 1.2rem;
+  }
+  
+  .article-content h2 {
+    font-size: 1.5rem;
+    margin: 2rem 0 1rem;
+    color: var(--primary-color);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .article-content h3 {
+    font-size: 1.2rem;
+    margin: 1.5rem 0 1rem;
+    color: var(--primary-color);
+  }
+  
+  .article-content p {
+    margin-bottom: 1.5rem;
+  }
+  
+  .highlight-box {
+    background-color: var(--highlight-box-bg);
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border-left: 4px solid var(--accent-color);
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  }
+  
+  .highlight-box h4 {
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+  }
+  
+  footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 2rem 0;
+    margin-top: 3rem;
+  }
+  
+  .references {
+    background-color: var(--light-gray);
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-radius: 8px;
+  }
+  
+  .references h3 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+  }
+  
+  .references ul {
+    list-style-type: none;
+  }
+  
+  .references li {
+    margin-bottom: 0.8rem;
+    padding-left: 1rem;
+    position: relative;
+  }
+  
+  .references li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--secondary-color);
+  }
+
+/* Interactive elements */
+.interactive-nav {
+    position: sticky;
+    top: 0;
+    background-color: var(--nav-bg);
+    padding: 15px 0;
+    margin-bottom: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    overflow-x: auto;
+}
+    
+.nav-item {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: var(--light-gray);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    text-decoration: none;
+    white-space: nowrap;
+
+}
+    
+.nav-item:hover {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+/* Reading progress bar */
+.progress-container {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    z-index: 200;
+}
+    
+.progress-bar {
+    height: 4px;
+    background: linear-gradient(to right, #5682a3, #e67e22);
+    width: 0%;
+}
+
+/* Pull quotes */
+.pull-quote {
+    float: right;
+    width: 40%;
+    padding: 20px;
+    margin: 10px 0 10px 20px;
+    background-color: var(--quote-bg);
+    border-left: 4px solid var(--secondary-color);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    font-style: italic;
+    color: #444;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+    
+.video-caption {
+    float: right;
+    width: 100%;
+    padding: 20px;
+    margin: 10px 0 10px 20px;
+    background-color: var(--quote-bg);
+    border-left: 4px solid var(--secondary-color);
+    font-size: 1rem;
+    line-height: 1.7;
+    font-style: italic;
+    color: #444;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+img {
+    max-width: 80%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin: 1rem 0 2rem 0;
+}
+
+section#helmut-kentler {
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+
+@media (max-width: 768px) {
+    h1 {
+      font-size: 2.2rem;
+    }
+    
+    .lead-paragraph {
+      font-size: 1.1rem;
+    }
+    
+    .pull-quote {
+      float: none;
+      width: 100%;
+      margin: 20px 0;
+    }
+
+    .video-caption {
+      float: none;
+      width: 100%;
+      margin: 10px 0;
+    }
+    
+    .interactive-nav {
+      justify-content: flex-start;
+      padding: 10px;
+    }
+    
+    .article-content {
+      padding: 1.5rem;
+    }
+}
+</style>
+</head>
+<body>
+  
+
+  <header>
+    <div class="container">
+      <div class="site-title">Psychology</div>
+    </div>
+  </header>
+
+ <!-- Progress Bar -->
+ <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+   <!-- Interactive Navigation -->
+   <nav class="interactive-nav">
+    <a href="#Introduction" class="nav-item">Introduction</a>
+    <a href="#impact" class="nav-item">Impact</a>
+    <a href="#neurological" class="nav-item">Neurological effect</a>
+    <a href="#attachment" class="nav-item">Attachment Theory</a>
+    <a href="#erikson" class="nav-item">Erikson's Theory</a>
+    <a href="#recovery" class="nav-item">Recovery</a>
+    <a href="#ethics" class="nav-item">Ethical voilations</a>
+  </nav>
+
+  <main class="container">
+    <article>
+      <div class="article-header">
+        <h2 id="Introduction"></h2>
+        <h1>The Kentler Project: Child Abuse, Ethical Failures, and Psychological Consequences</h1>
+        <div class="article-meta">
+        <span class="name">Prachi Joshi</span>
+          <span class="date">March 2, 2025</span>
+          <span class="category">Psychology</span>
+        </div>
+        <p class="lead-paragraph">
+          What happens when a system meant to protect children becomes their greatest threat? The Kentler Project, a dark chapter in Germany’s foster care history, exposed children to unimaginable abuse under state supervision. Neglected children were placed in foster homes with individuals who were pedophiles, meaning they were sexually attracted to children. It only recently came to light, and until then, it was unknown to the public. This article discusses the impact of his experiment on the development of children who were part of it.         </p>
+      </div>
+
+
+
+      <div class="article-content">
+        <section id="helmut-kentler">
+          <img src="https://i0.wp.com/www.opindia.com/wp-content/uploads/2021/07/ccelebritiesNINTCHDBPICT000568302462.jpg?resize=768%2C458&ssl=1" alt="Helmut Kentler">
+        </section>
+      
+        <h2>Helmut Kentler (1928-2008)</h2>
+        <div class="clearfix">
+            <div class="pull-quote">
+              "Kentler's experiment, which spanned three decades, was deemed by him to be a success, despite the overwhelming ethical concerns it raised."
+            </div>
+        <p>
+          Helmut Kentler was a notable German psychologist, sexologist, and professor of social education at the University of Hannover.  Kentler promoted “emancipating sexual education” throughout his career. He wrote a popular 1970s manual for parents who wanted to teach their children about sex.
+         </p>
+        <p>
+          Kentler is best known for his highly controversial experiment, which involved placing neglected children as foster children in the homes of single pedophile fathers, which was supported by the Berlin Senate. Kentler believed that pedophiles could provide suitable parental care and posited that sexual contact might not be inherently harmful. His experiment, which spanned 30 years, was deemed by him to be a success, despite the overwhelming ethical concerns it raised.        </p>
+        
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+               <iframe
+                style="position: absolute; top: -10; right: 2; width: 100%; height: 100%; border: none;"
+                src="https://www.youtube.com/embed/gUDR_bZOmNU?start=427&end=661"
+                title="Kentler's childhood"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+                </iframe>
+              </div> 
+              <div class="video-caption">
+                <p>The video focuses on Kentler's Childhood, his parents role and early influences, provides crucial context for understanding his later work.</p>
+               </div> 
+            </div> 
+
+
+        <h2 id="impact">Impact of Kentler's Project on Children</h2>
+        <div class="clearfix"></div>
+        <div class="pull-quote">
+            "The victims of Kentler's project were deprived of stable and loving caregivers, experiencing physical and emotional exploitation while being placed in abusive environments."
+          </div>
+        <p>
+          Kentler’s project is a disturbing example of a system's ethical failure. Initially intended to support the welfare of vulnerable populations, the project ultimately devolved into a manifestation of systemic neglect and exploitation. There is no accurate data available on how many children were involved in the experiment. The victims of Kentler's project were deprived of stable and loving caregivers, experiencing physical and emotional exploitation while being placed in abusive environments. The children had to go through sexual abuse, manipulation, and physical violence. It had devastating consequences on the psychological, emotional, and cognitive development of its victims.          </p>
+        <p>
+          Children placed in foster care with pedophiles by Kentler were at a high risk of sexual abuse. The impact of sexual violence on an individual's physical and mental health is more severe and its effects often last longer. For children, the trauma resulting from sexual violence can continue into adolescence and adulthood, leading to significant lifelong consequences. Those who experience sexual abuse frequently report symptoms such as depression, anxiety, post-traumatic stress disorder (PTSD), low self-esteem, panic attacks, self-harm, and inappropriate sexual behaviour.        </p>
+        <p>
+          Adolescents who experienced sexual abuse in childhood are more likely to run away from home, abuse alcohol, have suicidal thoughts, attempt suicide, and demonstrate lower academic performance. Unlike victims of other traumatic incidents, those who suffer sexual violence often struggle with feelings of guilt, shame, and self-blame. These emotions complicate the process of reporting such crimes (Choi et al., 2023).         </p>
+        <p>
+          Research also indicates that children who have been abused or neglected are frequently perceived by their caregivers as aggressive and emotionally dishonest, making diagnosis and treatment particularly challenging (O’Connor & Zeanah, 2003). Those with attachment difficulties may exhibit traits like individuals with PTSD. Additionally, abuse can lead to emotional numbing, social isolation, and panic.         </p>
+        <p>
+          These consequences are also evident in the long-term impact on the survivors of the Kentler’s experiment. The survivors reported experiencing severe distress, difficulty trusting others, and questioning self-worth, guilt, depression, PTSD, and Panic attacks. It took them many years to speak out, as they feared the lack of accountability and the belief that their experience would not be believed.         </p>
+
+        <div class="highlight-box">
+          <h4>Case Study: Marco</h4>          <img src="https://www.rnd.de/resizer/v2/7FEUQRWHADXWYVEA7VIASVNCVY.jpg?auth=338fa8104d05eef41b7ae2b1954a109b45dfa74dd2a119819daa0f801bdb90c2&quality=70&width=428&height=241&smart=true" alt="case study">
+
+          <p>
+            One of the victims of Kentler’s project, Marco, was placed in foster care at a young age following the divorce of his parents. He was sent to live with a 47-year-old man, who became his foster father, along with two other foster children. They were not allowed to speak with other foster children. Marco’s foster father, with the support of Helmut Kentler, manipulated Marco into testifying in court that he did not wish to see his mother frequently. As a result, Marco was deprived of contact with his mother for two years, isolating him from his family.          </p>
+          <p>
+            Marco was subjected to sexual abuse by his foster father, which persisted until he was 17 years old. One day, Marco resisted his foster father’s advances by forcefully pushing his hand away, causing the abuse to stop temporarily. However, in response, the foster father escalated his psychological manipulation and control. He began locking the kitchen door, denying Marco access to food, and venting his frustrations through emotional and verbal abuse, further tormenting Marco.
+          </p>
+          <p>
+            The prolonged abuse had severe psychological effects on Marco. He shared that he would experience panic attacks whenever he saw someone who looked or acted like his foster father. These panic attacks were a direct result of the trauma he suffered, showing how deeply the abuse affected his mental health. He also struggled with trust issues, finding it hard to form close relationships with others. He also often felt intense fear and anxiety in situations that reminded him of his past, making it difficult for him to feel safe in everyday life. These challenges highlight the long-lasting impact of the abuse on his emotional well-being.
+          </p>
+          
+        </div>
+        
+        <h2 id="neurological"></h2>
+        <h2>The Neurological effects of childhood trauma</h2>
+        <div class="clearfix">
+          <div class="pull-quote">
+            "Maltreatment in early childhood can alter the development of the amygdala, hippocampus, and prefrontal cortex."
+          </div>
+          <p>
+            Childhood trauma significantly influences brain development during critical growth periods. The developing brain is sensitive to environmental stimuli, and prolonged exposure to stress can alter its structure and functioning. One of the most significant impacts of childhood trauma on brain development is the overactivation of the stress response system. This overactivation can lead to chronic inflammation, altered neural connectivity, and difficulties in emotional and cognitive regulation (Zhao et al., 2021).          
+          </p>
+          <p>
+            Furthermore, childhood trauma can affect the development of white matter tracts that link different brain regions. These tracts are crucial for efficient communication between areas of the brain and are essential for cognitive functions like attention, memory, and learning (Lu et al., 2017). Chronic stress and adversity can disrupt the formation of these white matter tracts, leading to cognitive and behavioural challenges (Jeong et al., 2021). Moreover, the prefrontal cortex, which governs emotions and decision-making, can weaken, causing survivors to become more prone to impulsivity and emotional instability.            </p>
+          <p>
+            Various disorders are likely to arise among childhood abuse victims. Studies have found that childhood trauma can affect the structure and function of the brain in various ways. For instance, maltreatment in early childhood can alter the development of the amygdala, hippocampus, and prefrontal cortex, which are critical brain regions responsible for emotion regulation, memory, and cognitive functioning. These changes can lead to impairments in social and emotional functioning, behavioural regulation, and cognitive processing (Mladen et al., 2023).          </p>
+            <p>
+              Understanding these effects shows the importance of early intervention and support for those affected to promote healthier outcomes.
+            </p>
+
+
+        <h2 id="attachment">Attachment Theory (Bowlby & Ainsworth)</h2>
+        <p>
+          Attachment theory posits that children form emotional bonds with their primary caregivers, which serve as a secure base for exploring the world and building relationships. According to Bowlby and Ainsworth, a secure attachment in early childhood is important for emotional regulation, self-worth, and the ability to form healthy relationships.
+        </p>
+        <p>
+          The victims of Kentler's project were deprived of stable and loving caregivers. They experienced physical and emotional exploitation while being placed in abusive environments. As a result, they developed a fear of forming attachments, leading to anxiety in their relationships. Some survivors began to avoid closeness with others as a self-protective measure, while others became emotionally dependent, fearing abandonment. In Marco's case, he struggled with trusting others and worried about both emotional and physical harm. The absence of a protective caregiver caused him to question his self-worth and hindered his ability to regulate his emotions, as he lacked a loving figure in his life.
+        </p>
+        
+        <h2 id="erikson">Erikson's Psychosocial Development Theory</h2>
+        <p>
+          The main idea behind Erikson's theory of psychosocial development is that our personality develops in stages, and at every one of these stages, a psychosocial crisis unfolds in a way that determines our personality development based on the outcome. Here we will discuss about 3 stages i.e.,         </p>
+        
+        <h3>Infancy (Trust vs. Mistrust)</h3>
+        <p>
+          During this stage, an infant's basic needs for nourishment and affection are fulfilled. However, victims of the project experienced betrayal by those who were supposed to protect them, resulting in deep-seated mistrust and anxiety. This was also true for Marco.        </p>
+        
+        <h3>Adolescence (Identity vs. Role Confusion)</h3>
+        <p>
+           During this stage, individuals experiment with and develop their identities and roles. However, many victims of abuse experience dissociation, depression, and social withdrawal, which makes it challenging to establish a strong sense of self. Marco, for instance, struggled with feelings of self-worth and often questioned himself if he was to blame for his abuse.
+        </p>
+    
+        <h3>Adulthood (Intimacy vs. Isolation)</h3>
+        <p>
+          During this stage, they establish intimacy and relationships with others. The ability to form close relationships is rooted in childhood security. Marco, after 21 years with his abuser, found it difficult to trust others and struggled with emotional closeness. Many victims of the experiment faced PTSD, relationship difficulties, and fear of intimacy. Some turned to maladaptive coping mechanisms like substance abuse or emotional detachment.
+        </p>
+        <p>
+          The Kentler Project shows how traumatic experiences in infancy might interfere with a child's typical psychological and social growth. Early unresolved crises, like mistrust in infancy, can lead to problems later in life, such as relationship issues in adulthood. 
+        </p>
+        
+        
+        
+        <h2 id="recovery">Resilience & Recovery: Can Victims Heal?</h2>
+        <p>
+          Resilience and recovery from trauma, particularly for victims of childhood abuse, require targeted interventions that address the emotional and cognitive impact of their experiences. Thoughts and feelings associated with traumatic events are elicited through verbal behaviour to teach these children better coping skills. Research indicates that adult victims of trauma experience reduced symptoms when they have been emotionally engaged in talking about their trauma (Pérez et al., 2017).       
+       </p>
+        <p>
+          Recovery from trauma is about enabling survivors to have control over their behaviours and emotions again. Cognitive Behavioural Therapy (CBT), particularly trauma-focused CBT, can effectively treat PTSD as well as facilitate resilience (Ferguson, 2021). CBT helps children and adults learn how to control disturbing thoughts and form healthier coping habits. By confronting and working through traumatic memories within a secure environment, survivors can lessen symptoms and retake control.
+        </p>
+       <p> 
+        A supportive environment, including family and peer groups, is crucial for healing. It provides validation and emotional security, helping survivors feel less isolated as they work through their trauma. Recovery and healing from such trauma are complex but can be achieved through resilience, therapy, and a supportive environment.
+       </p>
+
+
+        <h2 id="ethics">Ethical voilations</h2>
+        <div class="clearfix">
+          <p>
+            Helmut Kentler’s experiment was a serious violation of ethics, where foster children were placed with pedophiles under the false claim of social reintegration. 
+          </p>
+        <p>
+          1.	 It used vulnerable children, most of whom were coming from disadvantaged backgrounds, taking advantage of them by subjecting them to inhuman abuse and lifelong trauma.
+        </p>
+        <p>
+          2.	Lack of informed consent, as neither the children nor their families were made aware of the true nature of the experiment. 
+        </p>
+         <p>
+          3.	 The Berlin Senate and other powers backed and funded the experiment, neglecting their responsibility to safeguard vulnerable children. This institutional failure allowed the abuse to flourish over decades.
+         </p>
+        <p>
+          4.	Kentler exploited his position as a respected psychologist to justify and normalize pedophilia under the cover of research. 
+        </p>
+        <p>
+          5.	The experiment was conducted in secrecy for decades, with no external oversight or ethical review. Even after its exposure, Kentler faced no legal consequences due to statutes of limitations. 
+        </p>
+       <p>
+        Kentler's experiment represents a gross violation of ethical standards in research and child welfare, highlighting systemic failures in protecting vulnerable populations from exploitation and abuse. 
+       </p>
+        </div>
+
+        
+        
+        <div class="references">
+          <h3>References</h3>
+          <ul>
+              <li>Alfredo. (2022, January 22). Germany’s dark Secret | “The Kentler Project” [Video]. YouTube. 
+                  <a href="https://www.youtube.com/watch?v=gUDR_bZOmNU" target="_blank" rel="noopener noreferrer">
+                      https://www.youtube.com/watch?v=gUDR_bZOmNU
+                  </a>
+              </li>
+      
+              <li>Bowlby, J. (1969). Attachment and loss: Vol. 1. Attachment. Basic Books.</li>
+      
+              <li>Choi, S. S., Yang, S. B., Lim, M. H., Lim, J. Y., Kim, K. M., Lee, Y., Shim, S., Kim, M. S., & Chang, H. Y. (2023). Psychological aftereffects experienced by sexually abused children: Psychopathological characteristics revealed by the K-CBCL. Medicine, 102(38), e34699. 
+                  <a href="https://doi.org/10.1097/md.0000000000034699" target="_blank" rel="noopener noreferrer">
+                      https://doi.org/10.1097/md.0000000000034699
+                  </a>
+              </li>
+      
+              <li>Cimeša, Mladen & Sokić, Aleksandra & Cimeša, Božana. (2023). Childhood Trauma and its Effect on Brain Development: Neurobiological Mechanisms and Implications. 10.13140/RG.2.2.31299.07203.
+                  <a href="https://www.researchgate.net/publication/370490619_Childhood_Trauma_and_its_Effect_on_Brain_Development_Neurobiological_Mechanisms_and_Implications" target="_blank" rel="noopener noreferrer">
+                      https://www.researchgate.net/publication/370490619_Childhood_Trauma_and_its_Effect_on
+                      _Brain_Development_Neurobiological_Mechanisms_and_Implications
+                  </a>
+              </li>
+      
+              <li>Dimuro, G. (2018, February 6). Inside the secret experiment that purposely left orphaned children with pedophiles. All That’s Interesting.
+                  <a href="https://allthatsinteresting.com/helmut-kentler-pedophilia-experiment" target="_blank" rel="noopener noreferrer">
+                      https://allthatsinteresting.com/helmut-kentler-pedophilia-experiment
+                  </a>
+              </li>
+      
+              <li>Erikson, E. H. (1963). Childhood and society. W. W. Norton & Company.</li>
+      
+              <li>Ferguson, S. (2021, December 22). How Trauma-Focused CBT can help Children heal. Psych Central. 
+                  <a href="https://psychcentral.com/blog/cognitive-behavioral-therapy-best-to-treat-childhood-trauma" target="_blank" rel="noopener noreferrer">
+                      https://psychcentral.com/blog/cognitive-behavioral-therapy-best-to-treat-childhood-trauma
+                  </a>
+              </li>
+      
+              <li>Herringa, R. J. (2017). Trauma, PTSD, and the developing brain. Current Psychiatry Reports, 19(10). 
+                  <a href="https://doi.org/10.1007/s11920-017-0825-3" target="_blank" rel="noopener noreferrer">
+                      https://doi.org/10.1007/s11920-017-0825-3
+                  </a>
+              </li>
+      
+              <li>Pérez, S., Peñate, W., Bethencourt, J. M., & Fumero, A. (2017). Verbal emotional disclosure of traumatic experiences in adolescents: The role of social risk factors. Frontiers in Psychology, 8.  
+                  <a href="https://doi.org/10.3389/fpsyg.2017.00372" target="_blank" rel="noopener noreferrer">
+                      https://doi.org/10.3389/fpsyg.2017.00372
+                  </a>
+              </li>
+      
+              <li>Rtd. (2020, July 23). Not just another paedophilia scandal: Why German political parties experimented with vulnerable kids.
+                  <a href="https://rtd.rt.com/stories/not-just-another-paedophilia-scandalberlin-pedophile-fostering/" target="_blank" rel="noopener noreferrer">
+                      https://rtd.rt.com/stories/not-just-another-paedophilia-scandalberlin-pedophile-fostering/
+                  </a>
+              </li>
+      
+              <li>Teicher, M. H., & Samson, J. A. (2016). Annual research review: Enduring neurobiological effects of childhood abuse and neglect. Journal of Child Psychology and Psychiatry, 57(3), 241-266.</li>
+          </ul>
+      </div>
+      
+                   </div>
+            </article>
+          </main>
+  
+  <footer>
+    <div class="container">
+        <p></p>
+    </div>
+  </footer>
+
+  <script>
+    // Progress bar functionality only - no text transitions
+    window.onscroll = function() {
+      var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      var scrolled = (winScroll / height) * 100;
+      document.getElementById("progressBar").style.width = scrolled + "%";
+    }
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('.nav-item').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        window.scrollTo({
+          top: targetElement.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
